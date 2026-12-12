@@ -5,12 +5,17 @@
 
 import { exec } from "child_process";
 import { readFileSync, writeFileSync } from "fs";
+import { dirname, join } from "node:path";
 import nodeProcess from "node:process";
+import { fileURLToPath } from "node:url";
 import util from "util";
 
 import {
     startSpinner, stopSpinner, targetMap, type IResultEntry, type IResultLine, type TargetResults,
 } from "../support/misc";
+
+const familyDir = dirname(fileURLToPath(import.meta.url));
+const repoRoot = join(familyDir, "..", "..");
 
 /**
  * This file is used to run all benchmarks for the MySQL parser. It captures the output of each benchmark
@@ -82,7 +87,7 @@ const runTypeScriptBenchmark = async (name: string) => {
 
         nodeProcess.stdout.write(`\n  Running the ${name} benchmark...`);
         const spinnerInterval = startSpinner();
-        void import(`./targets/${name}/run-benchmark.js`).then(() => {
+        void import(`../../target-src/mysql/${name}/run-benchmark.js`).then(() => {
             stopSpinner(spinnerInterval);
 
             const result = logBuffer.trim();
@@ -105,7 +110,9 @@ nodeProcess.stdout.write("  Running the C++ benchmark...");
 const execAsync = util.promisify(exec);
 
 const spinnerInterval = startSpinner();
-const { stdout } = await execAsync("./mysql-benchmark", { cwd: "targets/antlr4-cpp" });
+const { stdout } = await execAsync(
+    `"${join(repoRoot, "benchmarks", "mysql", "antlr4-cpp", "mysql-benchmark")}" "${join(familyDir, "data")}"`,
+);
 stopSpinner(spinnerInterval);
 
 const result = stdout.trim();

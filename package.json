@@ -20,8 +20,10 @@
     "scripts": {
         "tsc:native": "node ./node_modules/typescript-native/bin/tsc",
         "check": "npm run tsc:native -- --noEmit",
-        "lint": "eslint \"src/**/*.ts\" --max-warnings 0",
-        "lint:fix": "eslint \"src/**/*.ts\" --fix"
+        "lint": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" --max-warnings 0",
+        "lint:fix": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" --fix",
+        "build-cpp": "./scripts/build-cpp.sh",
+        "run-cpp": "./scripts/run-cpp.sh"
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",

@@ -33,10 +33,10 @@ Never combine numbers from different environments in one table.
 Working directory `src/mysql` or `src/ConstantFolding`.
 
 - TypeScript targets need no build.
-- C++: `npm run build-cpp` (needs `clang++` and `antlr4-cpp-runtime/lib`).
+- C++: `npm run build-cpp` (needs `clang++`, `cmake` and builds the runtime into `build/`).
 - WASM: `npm run build-cpp-wasm`, then fix the generated import paths
   (`../../../../src/antlr4-runtime.js` → `./antlr4-runtime.js`) as described in the readme.
-- Rust: `cd targets/antlr-rust && ./build.sh`.
+- Rust: `cd target-src/mysql/antlr-rust && ./build.sh`.
 - Only regenerate recognizers (`npm run generate-benchmark-parsers`) when the grammar or the
   target-specific generated code changed — that needs Java and the ANTLR CLIs.
 

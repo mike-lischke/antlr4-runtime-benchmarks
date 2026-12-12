@@ -26,7 +26,7 @@ The numbers were taken on a Mac Studio M1 Max (32GB RAM, 512GB SSD, Sonoma 14.3)
 
 The runtime versions used for the benchmarks are:
 
-    antlr4-cpp: 4.13.1
+    antlr4-cpp: 4.13.2
     antlr4: 4.13.2
     antlr4ng: 3.0.16
     antlr4ts: 0.5.0-alpha.4
@@ -37,7 +37,8 @@ The runtime versions used for the benchmarks are:
 
 You first have to install all dependencies needed for building and running the benchmarks.
 
-- C++ Runtime: you need `clang` installed on your box. Use your package manager or similar to install that if necessary.
+- C++ Runtime: you need `clang` and `cmake` installed on your box. The runtime itself is built from source by this
+  repository. Use your package manager or similar to install the toolchain if necessary.
 - JS and TS runtimes: you need `Node.js` installed on your box (download it from https://nodejs.org). Then run `npm i` in the root of the project, which will install the antlr4, antlr4ts and antlr4ng packages.
 
 > Note: it is **not** necessary to install all dependencies, if you are only interested in a particular runtime. Each benchmark comes with an own build script (where necessary) and a run script.
@@ -54,13 +55,13 @@ which will run a script that does the actual work.
 
 > Note: there's no Windows batch file yet.
 
-Then build the C++ benchmark app, by executing:
+Then build the C++ runtime and the benchmark app, by executing:
 
 ```bash
 npm run build-cpp
 ```
 
-This app needs the lib of the ANTLR4 runtime for linking. Read the [main readme](../../readme.md) file for more details.
+This builds the runtime into `build/antlr4-cpp-runtime` and the benchmark binary into `benchmarks/ConstantFolding/antlr4-cpp`. Read the [main readme](../../readme.md) file for more details.
 
 Once all this has succeeded you are ready to run the benchmarks.
 

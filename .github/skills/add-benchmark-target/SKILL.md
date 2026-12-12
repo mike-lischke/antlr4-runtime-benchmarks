@@ -15,10 +15,10 @@ are directly comparable to the other targets of that family.
 
 Pick the target in the same family that most resembles the new runtime (JVM-based, JavaScript,
 native code, WebAssembly, …) and copy its structure into a new
-`src/<benchmark>/targets/<runtime>/` folder. Keep the file names and the general shape:
+`target-src/<benchmark>/<runtime>/` folder. Keep the file names and the general shape:
 
 - `run-benchmark.ts` — constructs the parse service and calls the family's `runBenchmark`.
-- `ParseService.ts` — implements `IParseService` from `targets/misc/types.ts`.
+- `ParseService.ts` — implements `IParseService` from `../misc/types.ts`.
 - `SimpleErrorListener.ts` — adapts the runtime's listener base class.
 - Generated recognizers, plus target-specific base classes if the grammar needs them.
 - `build.sh` for compiled targets, `README.md` for target-specific prerequisites.
@@ -54,8 +54,9 @@ end benchmark: <target title>
 
 - Add `"run-<target>-benchmark": "…"` to the family's `package.json`.
 - If the output follows the protocol, wire the target into `run-all-benchmarks.ts`:
-  - TypeScript targets via `runTypeScriptBenchmark("<target>")`.
-  - Compiled targets via `execAsync` with the binary and its working directory.
+  - TypeScript targets via `runTypeScriptBenchmark("<target>")`, which imports from `target-src/`.
+  - Compiled targets via `execAsync` with the absolute binary path under `benchmarks/` and its arguments.
+- Compiled targets build their binary into `benchmarks/<family>/<runtime>/` and link the runtime from `build/`.
 - Leave `expectedFiles` unchanged unless the fixtures themselves change.
 - Add the target's recognizer generation to `generate.sh` with the correct `-Dlanguage`, `-o`,
   `-package` and `-Xexact-output-dir` flags.

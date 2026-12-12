@@ -14,7 +14,7 @@ Fix errors at each stage — do not skip, ignore, or work around them.
 ## Stage 1: TypeScript (`npm run check`)
 
 - Run `npm run check` from the repository root and collect all errors.
-- Fix every TS error across `src/`. Common patterns: missing `.js` suffix on relative ESM imports,
+- Fix every TS error across `src/` and `target-src/`. Common patterns: missing `.js` suffix on relative ESM imports,
   wrong runtime type imports, unused variables, strict null checks.
 - Do not edit generated recognizers or vendored runtime code to silence an error; fix the
   hand-written target code instead. If the error originates in generated code, regenerate the

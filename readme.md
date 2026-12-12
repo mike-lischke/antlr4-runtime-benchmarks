@@ -4,11 +4,20 @@ This repository consists of various benchmarks that can be used to measure the p
 
 ## Benchmarks Structure
 
-The benchmarks are organized in folders (located in the `src` directory), whose names correspond to the grammar that is tested in that subtree, or a descriptive name for artificial grammars that deal with specific aspects of ANTLR4 lexers and grammars. Each of these folders contains subfolders for each target. This way we have independent subprojects, each of which can be built and run independently.
+The repository is split by concern:
 
-Currently there are two sets of benchmarks: the MySQL parser benchmarks (using the official MySQL grammar from Oracle) and the constant folding benchmarks (a small artificial grammar). The plan is to add more over time.
+| Folder | Content |
+|--------|---------|
+| `src/<family>/` | Fixtures (`data/`), parser generation (`generate.sh`), benchmark runner and readmes |
+| `target-src/<family>/<runtime>/` | Target sources: runner, parse service, grammar files, generated recognizers |
+| `build/` | Everything we build ourselves: downloaded runtime sources, runtime libraries, CMake trees, caches (gitignored) |
+| `benchmarks/` | The built benchmark binaries (gitignored) |
+| `tmp/` | Scratch space for build tools that insist on a temp directory (gitignored) |
+| `scripts/` | Repository-level build scripts used by the npm scripts |
 
-There's an own readme file for each grammar, explaining the installation details and listing the latest results. The general idea for all benchmarks is to do only the absolute minimum to measure the time a script or binary needs to parse specific input for a given grammar. No third party (test/benchmark) libraries or anything not directly related to building a runnable parser should be involved, to maintain a low entry point for everyone interested in running the benchmarks on their own boxes. 
+The benchmark families are MySQL (the official MySQL grammar from Oracle) and constant folding (a small artificial grammar). The plan is to add more over time.
+
+There's an own readme file for each grammar, explaining the installation details and listing the latest results. The general idea for all benchmarks is to do only the absolute minimum to measure the time a script or binary needs to parse specific input for a given grammar. No third party (test/benchmark) libraries or anything not directly related to building a runnable parser should be involved, to maintain a low entry point for everyone interested in running the benchmarks on their own boxes.
 
 It's not needed to measure times in micro seconds or even smaller time units, for a comparison. Instead the input should be complex enough to make a parser run more than just a few milliseconds.
 
@@ -19,7 +28,9 @@ Here's the list of the existing grammar benchmarks:
 
 ## Runtime Prerequisites
 
-Most runtimes must be built first, so that the benchmarks can use them. This section explains details for each of them.
+Every runtime is built from source by this repository — nothing is vendored or downloaded prebuilt. Each runtime has
+one npm script to build it and one to run its benchmarks. All build output stays inside the repository (`build/`,
+`benchmarks/`, `tmp/`).
 
 ### TypeScript
 
@@ -28,9 +39,23 @@ before running the TypeScript benchmarks.
 
 ### C++
 
-The C++ benchmarks need the C++ runtime as a dynamic library. You can either provide one yourself (e.g. from other projects) and copy that to the <root>/antlr4-cpp-runtime/lib folder. It must be named `antlr4-runtime` (plus the platform dependent extension like `.so` on Linux or `.dylib` on macOS) so that the build scripts can find it for linking.
+```bash
+npm run build-cpp   # builds the runtime from source, then both C++ benchmark binaries
+npm run run-cpp     # runs both C++ benchmark binaries
+```
 
-Or you can use a build script from this project, which I plan to add a bit later.
+`scripts/build-cpp-runtime.sh` downloads the pinned ANTLR4 release (`scripts/cpp-runtime.env`) into
+`build/downloads/`, verifies its SHA-256, unpacks it to `build/src/`, and builds the static runtime library with CMake.
+Headers and library end up in `build/antlr4-cpp-runtime/{include,lib}`; the benchmark binaries land in
+`benchmarks/<family>/antlr4-cpp/`. The WASM target compiles the same runtime sources, so there is only one C++ runtime
+source in the repository.
+
+Requirements: `clang++` (C++17), `cmake` (3.10 or later), `curl` and a JDK for parser generation.
+
+### ANTLR tool
+
+The recognizers are generated with the ANTLR 4.13.2 jar in `antlr/`. Regenerate with `npm run generate-benchmark-parsers`
+(needs Java) in a family folder; the output goes to `target-src/`.
 
 ## Development Checks
 

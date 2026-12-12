@@ -13,8 +13,8 @@ project rules in [AGENTS.md](../../AGENTS.md) and the conventions in
 
 ## Core Contract
 
-- A target is a self-contained folder under `src/<benchmark>/targets/<runtime>/`.
-- It implements the family's `IParseService` (`targets/misc/types.ts`) with a long-lived lexer and
+- A target is a self-contained folder under `target-src/<benchmark>/<runtime>/`.
+- It implements the family's `IParseService` (`target-src/<benchmark>/misc/types.ts`) with a long-lived lexer and
   parser: `tokenize(...)`, `errorCheck()`, `errorsWithOffset(offset)`, `clearDFA()`. The MySQL family's
   `tokenize` also takes `serverVersion` and `sqlMode`; the constant folding family takes only the text.
 - Parsing for the check runs with `BailErrorStrategy`, SLL prediction and no parse tree, so the
@@ -37,7 +37,7 @@ project rules in [AGENTS.md](../../AGENTS.md) and the conventions in
 - Start from the closest existing target of the same family. Keep its file names, structure and
   style; adapt imports, base classes and API differences to the new runtime.
 - Do not edit generated recognizers or vendored runtime code. Extend `generate.sh` and regenerate
-  only with the user's permission.
+  instead.
 - Keep the target buildable on its own: a `build.sh` (or Cargo project) plus a target readme that
   names the required toolchain.
 - Register the target in the family's `package.json` (`run-<target>-benchmark`) and in

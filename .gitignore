@@ -1,9 +1,14 @@
 # Coverage directory used by tools like istanbul
 coverage
 
+# Build output: self-built runtimes, benchmark binaries and scratch data
+build/
+benchmarks/
+tmp/
+
 # Compiled output
-wasm/antlr4-runtime-wasm.js
-wasm/antlr4-runtime-wasm.wasm
+**/wasm/antlr4-runtime-wasm.js
+**/wasm/antlr4-runtime-wasm.wasm
 lib
 
 # Dependency directories
@@ -20,5 +25,3 @@ node_modules
 #/tests/generated
 *.interp
 *.tokens
-src/ConstantFolding/targets/antlr4-cpp/constant-folding-benchmark
-src/mysql/targets/antlr4-cpp/mysql-benchmark

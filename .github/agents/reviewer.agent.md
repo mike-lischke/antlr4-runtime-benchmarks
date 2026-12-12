@@ -28,8 +28,8 @@ For every file reviewed, check:
      fewer warm rounds.
 
 2. **Generated and vendored code** — no hand edits to `*Lexer.ts`, `*Parser.ts`,
-   `*ParserListener.ts`, `*ParserVisitor.ts`, `src/mysql/targets/antlr-rust/src/generated/**`,
-   `src/mysql/targets/antlr4wasm/wasm/**`, `antlr4-cpp-runtime/**` or the WASM runtime copy.
+   `*ParserListener.ts`, `*ParserVisitor.ts`, `target-src/mysql/antlr-rust/src/generated/**`,
+   `target-src/mysql/antlr4wasm/wasm/**`, or anything under `build/`.
    Regeneration belongs in `generate.sh` or the target readme.
 
 3. **Cross-target parity** — a fix to a ported base class (`MySQLBaseLexer`,

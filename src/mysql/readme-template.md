@@ -25,11 +25,11 @@ The numbers were taken on a Mac Studio M1 Max (32GB RAM, 512GB SSD, Sonoma 14.3)
 
 The runtime versions used for the benchmarks are:
 
-    antlr4-cpp: 4.13.1
+    antlr4-cpp: 4.13.2
     antlr4: 4.13.2
     antlr4ng: 3.0.16
     antlr4ts: 0.5.0-alpha.4
-    antlr4wasm: unreleased code (C++ based on 4.13)
+    antlr4wasm: unreleased code (C++ based on 4.13.2)
 
 All benchmarks use the same [Oracle MySQL grammar](https://github.com/mysql/mysql-shell-plugins/tree/master/gui/frontend/src/parsing/mysql) and the same data files, which are:
 
@@ -45,7 +45,8 @@ All benchmarks use the same [Oracle MySQL grammar](https://github.com/mysql/mysq
 
 You first have to install all dependencies needed for building and running the benchmarks.
 
-- C++ Runtime: you need `clang` installed on your box. Use your package manager or similar to install that if necessary.
+- C++ Runtime: you need `clang` and `cmake` installed on your box. The runtime itself is built from source by this
+  repository. Use your package manager or similar to install the toolchain if necessary.
 - JS and TS runtimes: you need `Node.js` installed on your box (download it from https://nodejs.org). Then run `npm i` in the root of the project, which will install the antlr4, antlr4ts and antlr4ng packages.
 - C++ WASM Runtime: this is the most complex one to set up. Follow the [Getting Started](https://emscripten.org/docs/getting_started/downloads.html) description on how to install emscripten.
 
@@ -77,19 +78,20 @@ from "./antlr4-runtime.js"
 
 in both files. It's not worth repairing in the code generator, given that the WASM runtime is likely never chosen as a real target.
 
-Then build the C++ benchmark app, by executing:
+Then build the C++ runtime and the benchmark app, by executing:
 
 ```bash
 npm run build-cpp
 ```
 
-and finally the WebAssembly:
+and finally the WebAssembly bundle:
 
 ```bash
-npm run build-wasm-release
+npm run build-cpp-wasm
 ```
 
-> Note: The antlr4wasm runtime needs its own copy of the C++ runtime files, because there are a number of changes required without which the WASM binary couldn't be built.
+> Note: The WASM build compiles the same C++ runtime sources from `build/src` as the native targets, so there is only
+> one C++ runtime source in the repository.
 
 Once all this has succeeded you are ready to run the benchmarks.
 

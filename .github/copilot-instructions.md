@@ -5,23 +5,28 @@ description: Project-wide coding guidelines and conventions for the ANTLR4 runti
 # ANTLR4 Runtime Benchmarks — Project Instructions
 
 This repository measures the parse performance of different ANTLR4 runtimes against the same grammar and the same input
-files. Every `src/<benchmark>/targets/<runtime>/` folder is a self-contained mini project with its own runner, so the
+files. Every `target-src/<benchmark>/<runtime>/` folder is a self-contained mini project with its own runner, so the
 numbers are comparable across runtimes but the code is not shared between targets.
 
 The rules every AI model has to follow are in [`AGENTS.md`](../AGENTS.md). The most important ones are repeated here.
 
 ## Machine Rules — Highest Priority
 
-Nothing on this computer changes without the explicit permission of the user: no shell environment variables
-(`export`, assigning `path`/`PATH`), no dotfiles, no installations, no `sudo`, no writes outside this repository. All
-work stays inside this repository's folder: files are only read, created, changed or deleted there, temporary files,
-backups and scratch data included — the system temp directory is not a workspace, and a path outside needs the user's
-explicit permission for that case. Tooling is Node.js/TypeScript (`npm run check`, `npm run lint`, `tsc`, `eslint`) —
-no python, perl, sed or awk for logic or file editing. Files are read and changed with the editor tools (`view`,
-`edit`, `create`): create with `create`, change with `edit`, and perform a full rewrite by replacing the previous
-content instead of deleting and recreating the file. Never delete, move or recreate files or folders with shell
-commands (`rm`, `mv`, redirection, heredocs): the IDE cannot follow that, so its diagnostics go stale. A genuinely
-new directory may be created with `mkdir` before its first file. Shell commands run the project's tooling only.
+The user has lifted the no-build restriction: the terminal is the normal place for building this repository. Every build
+action stays inside the repository subtree: build directories, caches, downloaded archives and temporary files live in
+the repository (for example `build/` and `tmp/`) and are listed in `.gitignore`; tools that insist on the system temp
+directory or a user cache are redirected per invocation (`TMPDIR=$PWD/tmp`, `XDG_CACHE_HOME=$PWD/tmp/cache`). Nothing
+outside the repository is modified without asking the user first — that covers environment variables, dotfiles,
+toolchain-changing installs (`cargo install`, `rustup`, global npm packages), `sudo` and the system temp directory. File
+actions inside the repository are always allowed. `curl` is always allowed for downloading runtime and parser sources
+and tool packages into the repository. Repository tooling is Node.js/TypeScript (`npm run check`, `npm run lint`, `tsc`,
+`eslint`) — no python, perl, sed or awk for logic or file editing. File contents are read and changed with the editor
+tools (`view`, `edit`, `create`): create with `create`, change with `edit`, and perform a full rewrite by replacing the
+previous content instead of deleting and recreating the file. Never delete, move or recreate files or folders with shell
+commands (`rm`, `mv`, redirection, heredocs): the IDE cannot follow that, so its diagnostics go stale. `git mv` is the
+exception for restructuring. Files that really have to be removed need the user's explicit instruction. A genuinely new
+directory may be created with `mkdir` before its first file. Shell commands run builds, generators, downloads and the
+project's tooling.
 
 ---
 
@@ -42,9 +47,24 @@ A benchmark folder is an independent subproject:
 | `run-all-benchmarks.ts` | Runs every target, parses the output, computes cold/warm averages, rewrites `readme.md` from `readme-template.md` |
 | `readme-template.md` | Human-readable methodology plus the placeholders `⫸cold table⫷` and `⫸warm table⫷` |
 | `readme.md` | **Generated** by `run-all-benchmarks.ts`; prose comes from the template, the result tables are never hand-edited |
-| `generate.sh` | Generates the recognizers for all targets from the `.g4` files |
-| `targets/<runtime>/` | One target: runner, parse service, error listener, target-specific base classes, build script |
-| `targets/misc/` | Per-family copy of `IParseService`/`IParserErrorInfo` and the TypeScript runner (`typescript-runner.ts`). Deliberately duplicated between the families, not shared |
+| `generate.sh` | Generates the recognizers for all targets from the `.g4` files into `target-src/` |
+| `data/` | Fixtures (MySQL only) |
+
+The target sources live outside the family folder:
+
+| Path | Purpose |
+|------|---------|
+| `target-src/<family>/<runtime>/` | One target: runner, parse service, error listener, target-specific base classes, `.g4` files, generated recognizers, build script |
+| `target-src/<family>/misc/` | Per-family copy of `IParseService`/`IParserErrorInfo` and the TypeScript runner (`typescript-runner.ts`). Deliberately duplicated between the families, not shared |
+
+Build output never goes into `src/` or `target-src/`:
+
+| Path | Purpose |
+|------|---------|
+| `build/` | Download cache (`downloads/`), unpacked runtime sources (`src/`), CMake build trees and the installed runtime libraries (gitignored) |
+| `benchmarks/<family>/<runtime>/` | The built benchmark binaries (gitignored) |
+| `tmp/` | Temp directory for build tools, redirected per invocation via `TMPDIR` (gitignored) |
+| `scripts/` | Repository-level build scripts behind the root npm scripts |
 
 ### Shared support code
 
@@ -68,14 +88,16 @@ Every TypeScript target consists of:
   `MySQLBaseRecognizer` and `MySQLRecognizerCommon` (the grammar uses 246 semantic predicates and 41 lexer actions).
 - A build script (`build.sh`) for compiled targets.
 
-The C++ targets mirror the same lifecycle in `main.cpp` + `ParseServiceCpp` and print the same output format. The Rust
-target (`src/mysql/targets/antlr-rust/`) is standalone: `build.sh` runs `cargo build --release`, the binary reads
-`../../data` (override with `MYSQL_BENCH_DATA`), and it prints its own compact report — it is **not** wired into
-`run-all-benchmarks.ts` and its output does not follow the line protocol below.
+The C++ targets mirror the same lifecycle in `main.cpp` + `ParseServiceCpp` and print the same output format. They link
+the runtime statically from `build/antlr4-cpp-runtime` and are started with the fixture directory as first argument
+(`main.cpp` defaults to `data`). The Rust target (`target-src/mysql/antlr-rust/`) is standalone: `build.sh` runs
+`cargo build --release`, the binary reads `../../../src/mysql/data` (override with `MYSQL_BENCH_DATA`), and it prints
+its own compact report — it is **not** wired into `run-all-benchmarks.ts` and its output does not follow the line
+protocol below.
 
-The WASM target is special: `antlr4wasm/antlr4-cpp-runtime/` is a full copy of the C++ runtime, `wasm/` holds the
-`embind` wrapper and the generated `.js`/`.wasm`/`.d.ts` files, and `antlr4-runtime.ts` is a hand-maintained TypeScript
-shim that loads the module at import time.
+The WASM target is special: it compiles the shared C++ runtime sources from `build/src/<release>/runtime/Cpp/runtime/src`
+(no private copy), `wasm/` holds the `embind` wrapper and the generated `.js`/`.wasm`/`.d.ts` files, and
+`antlr4-runtime.ts` is a hand-maintained TypeScript shim that loads the module at import time.
 
 ### Output protocol — do not break it
 
@@ -149,11 +171,11 @@ end benchmark: <target>
 
 ### Generated, vendored and copied code
 
-- Never edit generated recognizers: `src/**/*Lexer.ts`, `src/**/*Parser.ts`, `src/**/*ParserListener.ts`,
-  `src/**/*ParserVisitor.ts`, `src/mysql/targets/antlr-rust/src/generated/**`,
-  `src/mysql/targets/antlr4wasm/wasm/antlr4-runtime-wasm.{js,d.ts,wasm}`. Regenerate instead.
-- `antlr4-cpp-runtime/` and `src/mysql/targets/antlr4wasm/antlr4-cpp-runtime/` are vendored C++ runtime copies. Never
-  reformat them.
+- Never edit generated recognizers: `target-src/**/*Lexer.ts`, `target-src/**/*Parser.ts`,
+  `target-src/**/*ParserListener.ts`, `target-src/**/*ParserVisitor.ts`, `target-src/mysql/antlr-rust/src/generated/**`,
+  `target-src/mysql/antlr4wasm/wasm/antlr4-runtime-wasm.{js,d.ts,wasm}`. Regenerate instead.
+- There are no vendored runtime copies. Runtime sources are downloaded into `build/src/` and built there; never
+  hand-edit them, and never commit anything from `build/`.
 - The `.g4` files are per-target copies of upstream grammars. See `generate.sh` for the target flags and `-package` names.
 
 ---
@@ -163,21 +185,24 @@ end benchmark: <target>
 Root:
 
 - `npm ci` — install the runtime packages and tooling declared in the root `package.json`.
-- `npm run check` — TypeScript check of all `src/**/*.ts`.
-- `npm run lint` — ESLint over `src/**/*.ts`; `npm run lint:fix` applies safe fixes.
+- `npm run check` — TypeScript check of `src/**/*.ts` and `target-src/**/*.ts`.
+- `npm run lint` — ESLint over both folders; `npm run lint:fix` applies safe fixes.
+- `npm run build-cpp` — builds the C++ runtime from source into `build/antlr4-cpp-runtime`, then both C++ benchmark
+  binaries into `benchmarks/<family>/antlr4-cpp/`.
+- `npm run run-cpp` — runs both C++ benchmark binaries (measurement, only on request).
 
 Per benchmark (working directory `src/mysql` or `src/ConstantFolding`):
 
 - `npm run generate-benchmark-parsers` — runs `generate.sh`; needs Java and the `antlr` jars in `<root>/antlr/`, plus
-  the `antlr4ng`/`antlr4ts` CLIs from the root `node_modules`.
-- `npm run build-cpp` — compiles the C++ target with `clang++`; needs the runtime library in
-  `<root>/antlr4-cpp-runtime/lib`.
-- `npm run build-cpp-wasm` — MySQL only; needs emscripten (`em++`). After generation, the imports in the generated
-  `MySQLLexer.ts`/`MySQLParser.ts` must be changed from `../../../../src/antlr4-runtime.js` to `./antlr4-runtime.js`.
+  the `antlr4ng`/`antlr4ts` CLIs from the root `node_modules`. Output goes to `<root>/target-src/<family>/`.
+- `npm run build-cpp` — compiles that family's C++ target with `clang++`; requires `npm run build-cpp` in the root first.
+- `npm run build-cpp-wasm` — MySQL only; needs emscripten (`em++`) and the shared runtime sources in `build/src/`. After
+  generation, the imports in the generated `MySQLLexer.ts`/`MySQLParser.ts` must be changed from
+  `../../../../src/antlr4-runtime.js` to `./antlr4-runtime.js`.
 - `npm run run-<target>-benchmark` — runs one target (replace `<target>` with `antlr4`, `antlr4ng`, `antlr4ts`,
   `antlr4wasm`, or `cpp`).
 - `npm run run-all-benchmarks` — runs all wired targets and rewrites `readme.md`.
-- `cd targets/antlr-rust && ./build.sh && ./target/release/mysql-benchmark` — standalone Rust target.
+- `cd ../../target-src/mysql/antlr-rust && ./build.sh && ./target/release/mysql-benchmark` — standalone Rust target.
 
 `.vscode/launch.json` has launch configurations for the MySQL suite and a single target. `.vscode/tasks.json` has a
 `tsc: watch` build task.
@@ -197,6 +222,9 @@ Follow [.github/skills/add-benchmark-target/SKILL.md](skills/add-benchmark-targe
 6. Add the target to `generate.sh` when its recognizers are generated.
 7. Update `readme-template.md`: runtime versions, notes and prerequisites. Never edit the generated tables.
 8. Add or update the target's build script and its prerequisites in the root `readme.md` when a new toolchain is needed.
+   Compiled targets write their binary into `benchmarks/<family>/<runtime>/` and build any runtime they need into `build/`.
+   Give every runtime one `build-<runtime>` and one `run-<runtime>` script in the root `package.json`; the scripts in
+   `scripts/` do the actual work.
 9. Run `npm run check` and `npm run lint`; ask before running the benchmark.
 
 ## Documentation
