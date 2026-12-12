@@ -12,13 +12,16 @@
   <line x1="80" y1="60" x2="730" y2="60" stroke="#d8dee4" stroke-width="1"/>
   <text x="68" y="64" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="#57606a">200</text>
   <text x="20" y="185" text-anchor="middle" transform="rotate(-90 20 185)" font-family="system-ui, sans-serif" font-size="12" fill="#57606a">milliseconds</text>
-  <rect x="128.74999999999997" y="135" width="119.16666666666667" height="175" fill="#4e79a7" rx="2"/>
-  <text x="188.33333333333331" y="125" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">140</text>
-  <text x="188.33333333333331" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">antlr4-cpp</text>
-  <rect x="345.4166666666667" y="121.25" width="119.16666666666667" height="188.75" fill="#f28e2b" rx="2"/>
-  <text x="405" y="111.25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">151</text>
-  <text x="405" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">antlr4ng</text>
-  <rect x="562.0833333333333" y="110" width="119.16666666666667" height="200" fill="#59a14f" rx="2"/>
-  <text x="621.6666666666666" y="100" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">160</text>
-  <text x="621.6666666666666" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">antlr4</text>
+  <rect x="116.5625" y="135" width="89.37500000000001" height="175" fill="#4e79a7" rx="2"/>
+  <text x="161.25" y="125" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">140</text>
+  <text x="161.25" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">antlr4-cpp</text>
+  <rect x="279.0625" y="123.75" width="89.37500000000001" height="186.25" fill="#f28e2b" rx="2"/>
+  <text x="323.75" y="113.75" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">149</text>
+  <text x="323.75" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">antlr4ng</text>
+  <rect x="441.5625" y="96.25" width="89.37500000000001" height="213.75" fill="#59a14f" rx="2"/>
+  <text x="486.25" y="86.25" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">171</text>
+  <text x="486.25" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">antlr4</text>
+  <rect x="604.0625" y="135" width="89.37500000000001" height="175" fill="#b07aa1" rx="2"/>
+  <text x="648.75" y="125" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">140</text>
+  <text x="648.75" y="336" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1f2328">antlr4ts</text>
 </svg>

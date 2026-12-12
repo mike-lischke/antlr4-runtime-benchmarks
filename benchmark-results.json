@@ -3,7 +3,7 @@
         "machine": "Apple M4 Max, 36 GB RAM",
         "os": "macOS 27.2.1",
         "date": "2026-12-12",
-        "commit": "ce07319"
+        "commit": "3c4f7ce"
     },
     "mysqlFixtures": [
         "statements.txt",
@@ -16,9 +16,9 @@
             "version": "4.13.2",
             "color": "#4e79a7",
             "mysql": {
-                "statements.txt": 51,
-                "bitrix_queries_cut.sql": 28,
-                "sakila-data.sql": 2104
+                "statements.txt": 53,
+                "bitrix_queries_cut.sql": 29,
+                "sakila-data.sql": 2137
             },
             "constantFolding": 140
         },
@@ -27,22 +27,33 @@
             "version": "3.0.16",
             "color": "#f28e2b",
             "mysql": {
-                "statements.txt": 114,
-                "bitrix_queries_cut.sql": 61,
-                "sakila-data.sql": 4350
+                "statements.txt": 113,
+                "bitrix_queries_cut.sql": 60,
+                "sakila-data.sql": 4344
             },
-            "constantFolding": 151
+            "constantFolding": 149
         },
         {
             "name": "antlr4",
             "version": "4.13.2",
             "color": "#59a14f",
             "mysql": {
-                "statements.txt": 148,
+                "statements.txt": 150,
                 "bitrix_queries_cut.sql": 71,
-                "sakila-data.sql": 7081
+                "sakila-data.sql": 7156
             },
-            "constantFolding": 160
+            "constantFolding": 171
+        },
+        {
+            "name": "antlr4ts",
+            "version": "0.5.0-alpha.4",
+            "color": "#b07aa1",
+            "mysql": {
+                "statements.txt": 167,
+                "bitrix_queries_cut.sql": 86,
+                "sakila-data.sql": 7070
+            },
+            "constantFolding": 140
         }
     ]
 }

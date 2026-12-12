@@ -26,7 +26,8 @@
         "build-cpp": "./scripts/build-cpp.sh",
         "run-cpp": "./scripts/run-cpp.sh",
         "run-antlr4ng": "./scripts/run-npm-runtime.sh antlr4ng",
-        "run-antlr4": "./scripts/run-npm-runtime.sh antlr4"
+        "run-antlr4": "./scripts/run-npm-runtime.sh antlr4",
+        "run-antlr4ts": "./scripts/run-npm-runtime.sh antlr4ts"
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",
