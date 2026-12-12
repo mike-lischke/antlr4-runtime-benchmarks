@@ -125,6 +125,7 @@ if (parsed) {
 await runTypeScriptBenchmark("antlr4ng");
 await runTypeScriptBenchmark("antlr4ts");
 await runTypeScriptBenchmark("antlr4");
+await runTypeScriptBenchmark("antlr4wasm");
 
 // Process the collected results and generate the output structure.
 

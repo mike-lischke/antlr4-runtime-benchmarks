@@ -11,7 +11,7 @@ This table contains the results of a cold run of each runtime. Although all file
 |:---:|---:|---:|---:|---:|
 ⫸cold table⫷
 
-This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times (except for the WASM target, which has no stable memory household and crashes Node.js with more than 2 runs). The two slowest runs are then removed (except for the WASM runtime) and an average calculated for the rest.
+This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times. The two slowest runs are then removed and an average calculated for the rest.
 
 |🔥|statements.txt|bitrix\_queries\_cut.sql|sakila-data.sql|Total|
 |:---:|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ The runtime versions used for the benchmarks are:
     antlr4: 4.13.2
     antlr4ng: 3.0.16
     antlr4ts: 0.5.0-alpha.4
-    antlr4wasm: unreleased code (C++ based on 4.13.2)
+    antlr4wasm: 4.13.2 (the C++ parser, compiled to WebAssembly)
 
 All benchmarks use the same [Oracle MySQL grammar](https://github.com/mysql/mysql-shell-plugins/tree/master/gui/frontend/src/parsing/mysql) and the same data files, which are:
 
@@ -48,7 +48,9 @@ You first have to install all dependencies needed for building and running the b
 - C++ Runtime: you need `clang` and `cmake` installed on your box. The runtime itself is built from source by this
   repository. Use your package manager or similar to install the toolchain if necessary.
 - JS and TS runtimes: you need `Node.js` installed on your box (download it from https://nodejs.org). Then run `npm i` in the root of the project, which will install the antlr4, antlr4ts and antlr4ng packages.
-- C++ WASM Runtime: this is the most complex one to set up. Follow the [Getting Started](https://emscripten.org/docs/getting_started/downloads.html) description on how to install emscripten.
+- C++ WASM Runtime: the WebAssembly target compiles the C++ recognizers with `emscripten`, so install it as described in
+  its [Getting Started](https://emscripten.org/docs/getting_started/downloads.html) page. The generated module needs no
+  additional JavaScript package.
 
 > Note: it is **not** necessary to install all dependencies, if you are only interested in a particular runtime. Each benchmark comes with an own build script (where necessary) and a run script.
 
@@ -64,34 +66,22 @@ which will run a script that does the actual work.
 
 > Note: there's no Windows batch file yet.
 
-Unfortunately, there's a manual step you need to make for the WASM runtime: the import paths in MySQLLexer.ts and MySQLParser.ts are generated wrongly. Change:
-
-```typescript
-from "../../../../src/antlr4-runtime.js"
-```
-
-to
-
-```typescript
-from "./antlr4-runtime.js"
-```
-
-in both files. It's not worth repairing in the code generator, given that the WASM runtime is likely never chosen as a real target.
-
 Then build the C++ runtime and the benchmark app, by executing:
 
 ```bash
 npm run build-cpp
 ```
 
-and finally the WebAssembly bundle:
+and finally the WebAssembly module:
 
 ```bash
-npm run build-cpp-wasm
+npm run build-antlr4wasm
 ```
 
-> Note: The WASM build compiles the same C++ runtime sources from `build/src` as the native targets, so there is only
-> one C++ runtime source in the repository.
+> Note: The WebAssembly build compiles the same C++ runtime sources from `build/src` as the native targets, and it
+> reuses the recognizers of the C++ target (`target-src/mysql/antlr4-cpp`), so there is only one C++ parser source in
+> the repository. The complete grammar, including its semantic predicates and lexer actions, ends up inside the module;
+> read the [main readme](../../readme.md#webassembly) for what exactly crosses the JavaScript boundary.
 
 Once all this has succeeded you are ready to run the benchmarks.
 
@@ -110,7 +100,7 @@ npm run run-all-benchmarks
 
 You will see progress messages for each target, but no actual numbers, as they are captured and collected to generate the result tables from them.
 
-Once the script is done you can check this readme for the last taken numbers. You might encounter a Node.js crash for the antlr4wasm runtime, which is pretty common. When that happens nothing is updated
+Once the script is done you can check this readme for the last taken numbers.
 
 To run a benchmark for one runtime only, use its associated NPM script. They follow the pattern `run-xyz-benchmark` where `xyz` is either `antlr4ng`, `antlr4`, `antlr4ts` or `antlr4wasm`, respectively. For example, to run the `antlr4ng` benchmark execute:
 

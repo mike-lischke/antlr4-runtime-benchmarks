@@ -25,9 +25,12 @@ class ParseServiceCpp {
 public:
   ParseServiceCpp(size_t serverVersion);
 
+  void configure(size_t serverVersion, const std::string &sqlMode);
   void tokenize(const std::string &text);
   bool errorCheck();
   void clearDFA();
+
+  const std::string &lastErrors() const;
 
 private:
   antlr4::ANTLRInputStream input;

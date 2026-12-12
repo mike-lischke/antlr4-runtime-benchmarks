@@ -39,6 +39,8 @@ public:
   bool errorCheck();
   void clearDFA();
 
+  const std::string &lastErrors() const;
+
 private:
   std::vector<ParserErrorInfo> errors;
 

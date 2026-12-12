@@ -30,6 +30,7 @@ The runtime versions used for the benchmarks are:
     antlr4: 4.13.2
     antlr4ng: 3.0.16
     antlr4ts: 0.5.0-alpha.4
+    antlr4wasm: 4.13.2 (the C++ parser, compiled to WebAssembly)
 
 ## Running the Benchmarks
 
@@ -40,6 +41,7 @@ You first have to install all dependencies needed for building and running the b
 - C++ Runtime: you need `clang` and `cmake` installed on your box. The runtime itself is built from source by this
   repository. Use your package manager or similar to install the toolchain if necessary.
 - JS and TS runtimes: you need `Node.js` installed on your box (download it from https://nodejs.org). Then run `npm i` in the root of the project, which will install the antlr4, antlr4ts and antlr4ng packages.
+- WebAssembly: you need `emscripten` (`em++`) installed on your box, see its [Getting Started](https://emscripten.org/docs/getting_started/downloads.html) page. The target compiles the C++ recognizers of this family into a module, so there is no separate JavaScript package to install.
 
 > Note: it is **not** necessary to install all dependencies, if you are only interested in a particular runtime. Each benchmark comes with an own build script (where necessary) and a run script.
 
@@ -62,6 +64,14 @@ npm run build-cpp
 ```
 
 This builds the runtime into `build/antlr4-cpp-runtime` and the benchmark binary into `benchmarks/ConstantFolding/antlr4-cpp`. Read the [main readme](../../readme.md) file for more details.
+
+The WebAssembly target needs one more step, which compiles this family's C++ recognizers into a module:
+
+```bash
+npm run build-antlr4wasm
+```
+
+See the [main readme](../../readme.md#webassembly) for what that module contains and how it is used.
 
 Once all this has succeeded you are ready to run the benchmarks.
 

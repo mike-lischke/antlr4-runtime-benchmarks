@@ -1,7 +1,7 @@
 # Generates the constant folding parser + lexer files for the benchmarks.
 # Run from this folder. The generated recognizers land in ../../target-src/ConstantFolding.
 
-# C++
+# C++ (also the input of the WebAssembly target, which compiles these sources with emscripten)
 java -jar ../../antlr/antlr-4.13.2-complete.jar \
     -Dlanguage=Cpp -o ../../target-src/ConstantFolding/antlr4-cpp -no-visitor -no-listener -package parsers \
     -Xexact-output-dir -Werror \

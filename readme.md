@@ -71,8 +71,6 @@ Here's the list of the existing grammar benchmarks:
 
 ## Runtime Prerequisites
 
-## Runtime Prerequisites
-
 Runtimes that need compiling — C++, WebAssembly and Rust — are built from source inside this repository into `build/`;
 nothing prebuilt is vendored. The JavaScript and TypeScript runtimes are pinned npm packages that come from the registry
 via `package-lock.json`. Each runtime has one npm script to build (or prepare) it and one to run its benchmarks. All
@@ -101,6 +99,46 @@ Headers and library end up in `build/antlr4-cpp-runtime/{include,lib}`; the benc
 source in the repository.
 
 Requirements: `clang++` (C++17), `cmake` (3.10 or later), `curl` and a JDK for parser generation.
+
+### WebAssembly
+
+```bash
+npm run build-antlr4wasm   # compiles the C++ recognizers of both families with emscripten
+npm run run-antlr4wasm     # runs both WebAssembly benchmarks
+```
+
+The WebAssembly target is not a separate runtime implementation — it is the C++ target, compiled to WebAssembly.
+`target-src/<family>/antlr4wasm/build.sh` takes the generated `MySQLLexer.cpp`/`MySQLParser.cpp` (respectively
+`PLexer.cpp`/`PParser.cpp`), the C++ parse service and the C++ runtime sources, and compiles them with
+`em++ -O3 -lembind -fwasm-exceptions` into one ES module plus `.wasm` file in `benchmarks/<family>/antlr4wasm/`. The
+grammar therefore runs inside the module — including the 246 semantic predicates and 41 lexer actions of the MySQL
+grammar, which are ordinary C++ statements there instead of a TypeScript re-implementation.
+
+`bindings.cpp` is the only hand-written C++ of the target. It wraps the C++ parse service with `embind` and exposes
+exactly what the benchmark needs:
+
+| Call | Purpose |
+|:-----|:--------|
+| `configure(serverVersion, sqlMode)` | sets server version and SQL mode (the lexer keeps its charset table) |
+| `tokenize(text)` | measured: lexical analysis |
+| `errorCheck()` | measured: SLL parse with `BailErrorStrategy` and `buildParseTree = false` |
+| `lastError()` | error text of the last run, only read when a statement fails |
+| `clearDFA()` | drops the cached DFA states, used for the cold run |
+| `destroy()` | releases the service inside the module |
+
+That is two crossings per statement — one string in, one boolean out, measured at 2–3 µs for the statements of the
+MySQL fixtures. `antlr4-runtime.ts` imports the module once at load time (the ES module fetches the `.wasm`), and
+`ParseService.ts` implements the family's `IParseService` on top of it, so runner, output protocol and measurement are
+identical to every other runtime.
+
+The trade-off is the reason this target is interesting as a benchmark: the module is grammar specific. Each grammar
+needs its own emscripten build, on a machine that has the C++ toolchain, and the module cannot be reconfigured in
+JavaScript beyond the calls above. The table shows what such a build achieves (roughly native C++ speed); the
+TypeScript runtimes show what is possible without that toolchain.
+
+Requirements: emscripten (`em++`) and `node` on the `PATH` (emscripten uses it internally). The runtime sources are
+compiled from `build/src/`, so run `npm run build-cpp` once to fetch and unpack them. Emscripten's cache and temp files
+are redirected into `build/emscripten-cache` and `tmp/`.
 
 ### Rust
 

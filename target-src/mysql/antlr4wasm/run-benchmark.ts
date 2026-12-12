@@ -7,6 +7,5 @@ import { runBenchmark } from "../misc/typescript-runner.js";
 import { ParseService } from "./ParseService.js";
 
 const parseService = new ParseService();
-await runBenchmark("antlr4wasm", parseService, 3);
-
+await runBenchmark("antlr4wasm", parseService, 6);
 parseService.cleanup();

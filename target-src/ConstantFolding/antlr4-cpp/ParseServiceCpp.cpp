@@ -19,6 +19,10 @@ ParseServiceCpp::ParseServiceCpp() : lexer(&input), tokens(&lexer), parser(&toke
   parser.addErrorListener(&errorListener);
 }
 
+const std::string &ParseServiceCpp::lastErrors() const {
+  return errorListener.lastErrors;
+}
+
 void ParseServiceCpp::tokenize(const std::string &text) {
   input.load(text);
   lexer.reset();

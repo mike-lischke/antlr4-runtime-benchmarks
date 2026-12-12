@@ -2,8 +2,8 @@
     "type": "module",
     "scripts": {
         "generate-benchmark-parsers": "./generate.sh",
-        "build-cpp-wasm": "cd ../../target-src/mysql/antlr4wasm/ && ./build-release.sh",
         "build-cpp": "cd ../../target-src/mysql/antlr4-cpp/ && ./build.sh",
+        "build-antlr4wasm": "cd ../../target-src/mysql/antlr4wasm/ && ./build.sh",
         "run-cpp-benchmark": "../../benchmarks/mysql/antlr4-cpp/mysql-benchmark data",
         "run-antlr4ng-benchmark": "node --no-warnings=ExperimentalWarning --loader ts-node/esm ../../target-src/mysql/antlr4ng/run-benchmark.ts",
         "run-antlr4-benchmark": "node --no-warnings=ExperimentalWarning --loader ts-node/esm ../../target-src/mysql/antlr4/run-benchmark.ts",

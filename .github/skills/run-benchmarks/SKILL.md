@@ -34,8 +34,8 @@ Working directory `src/mysql` or `src/ConstantFolding`.
 
 - TypeScript targets need no build.
 - C++: `npm run build-cpp` (needs `clang++`, `cmake` and builds the runtime into `build/`).
-- WASM: `npm run build-cpp-wasm`, then fix the generated import paths
-  (`../../../../src/antlr4-runtime.js` → `./antlr4-runtime.js`) as described in the readme.
+- WASM: `npm run build-antlr4wasm` in the repository root (needs `em++` and the runtime sources in `build/src/`).
+  The module compiles the C++ recognizers, so it has to be rebuilt after a change to the grammar or the C++ target.
 - Rust: `cd target-src/mysql/antlr-rust && ./build.sh`.
 - Only regenerate recognizers (`npm run generate-benchmark-parsers`) when the grammar or the
   target-specific generated code changed — that needs Java and the ANTLR CLIs.

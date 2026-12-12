@@ -1,17 +1,11 @@
 # Generates the MySQL parser + lexer files for the benchmarks.
 # Run from this folder. The generated recognizers land in ../../target-src/mysql.
 
-# C++
+# C++ (also the input of the WebAssembly target, which compiles these sources with emscripten)
 java -jar ../../antlr/antlr-4.13.2-complete.jar \
     -Dlanguage=Cpp -o ../../target-src/mysql/antlr4-cpp -no-visitor -no-listener -package parsers \
     -Xexact-output-dir -Werror \
     ../../target-src/mysql/antlr4-cpp/MySQLLexer.g4 ../../target-src/mysql/antlr4-cpp/MySQLParser.g4
-
-# WebAssembly
-java -jar ../../antlr/antlr4-4.13.1-SNAPSHOT-complete.jar \
-    -Dlanguage=TypeScript -o ../../target-src/mysql/antlr4wasm -no-visitor -no-listener -package antlr4 \
-    -Xexact-output-dir -Werror \
-    ../../target-src/mysql/antlr4wasm/MySQLLexer.g4 ../../target-src/mysql/antlr4wasm/MySQLParser.g4
 
 # Old TypeScript
 java -jar ../../antlr/antlr-4.13.2-complete.jar \

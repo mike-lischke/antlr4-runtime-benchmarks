@@ -29,8 +29,6 @@ export default defineConfig(
             "**/*Lexer.ts",
             "**/*ParserListener.ts",
             "**/*ParserVisitor.ts",
-            "target-src/mysql/antlr4wasm/antlr4-runtime.ts",
-            "target-src/mysql/antlr4wasm/wasm/**",
         ],
     },
     {

@@ -21,13 +21,13 @@ These rules apply to every AI model or automation working in this repository, in
 - The `run-all-benchmarks.ts` scripts rewrite `readme.md` from `readme-template.md`. That is their job. Never hand-edit the result tables in `src/*/readme.md`; change the template or re-run instead.
 - The summary in the root `readme.md` is generated from `benchmark-results.json` by `npm run render-summary`, together with the charts in `docs/charts/`. Never hand-edit that block; change the data file and re-render.
 - Fixtures under `src/mysql/data/` are frozen: no reformatting, no re-splitting on `$$$`, no added or removed statements. They are what makes results comparable.
-- Two results are intentional and must stay that way: the `antlr4` JavaScript target reports `0 ms` lexing (the runtime cannot separate lexing from parsing or clear its DFA), and the WASM target runs fewer warm rounds because Node.js crashes with more.
+- One result is intentional and must stay that way: the `antlr4` JavaScript target reports `0 ms` lexing (the runtime cannot separate lexing from parsing or clear its DFA).
 
 ## Generated and vendored code
 
-- Never edit generated recognizers by hand. Patterns: `target-src/**/*Lexer.ts`, `target-src/**/*Parser.ts`, `target-src/**/*ParserListener.ts`, `target-src/**/*ParserVisitor.ts`, `target-src/mysql/antlr-rust/src/generated/**` and `target-src/mysql/antlr4wasm/wasm/antlr4-runtime-wasm.{js,d.ts,wasm}`. Regenerate them instead (`generate.sh`, or the command in the Rust target's readme).
-- There are no vendored runtime copies. Compiled runtimes (C++, WebAssembly, Rust) are downloaded into `build/` and built there; the JavaScript/TypeScript runtimes are pinned npm packages from the registry. Treat everything in `build/` as regenerable output.
-- `target-src/mysql/antlr4wasm/antlr4-runtime.ts` is a hand-maintained shim over the WebAssembly runtime. Changes there only mean something after a WASM build and a run.
+- Never edit generated recognizers by hand. Patterns: `target-src/**/*Lexer.ts`, `target-src/**/*Parser.ts`, `target-src/**/*ParserListener.ts`, `target-src/**/*ParserVisitor.ts` and `target-src/mysql/antlr-rust/src/generated/**`. Regenerate them instead (`generate.sh`, or the command in the Rust target's readme).
+- There are no vendored runtime copies. Compiled runtimes (C++, WebAssembly, Rust) are downloaded into `build/` and built there; the JavaScript/TypeScript runtimes are pinned npm packages from the registry. Treat everything in `build/` and the WebAssembly modules in `benchmarks/<family>/antlr4wasm/` as regenerable output.
+- `target-src/<family>/antlr4wasm/bindings.cpp` is the only hand-written C++ of the WebAssembly targets; everything else it compiles comes from the C++ target and the C++ runtime. Changes there only mean something after `npm run build-antlr4wasm` and a run.
 - The `.g4` files are per-target copies of upstream grammars. Do not change grammar semantics to make a benchmark look better or to avoid target-specific code.
 
 ## Checks

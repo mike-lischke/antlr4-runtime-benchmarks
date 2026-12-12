@@ -83,7 +83,7 @@ const parse = (parseService: IParseService, clearDFA: boolean): void => {
  *
  * @param title A title for the benchmark.
  * @param parseService The service to use for parsing.
- * @param rounds The number of rounds to run (the wasm target cannot run 6 times, without crashing Node).
+ * @param rounds The number of rounds to run.
  */
 export const runBenchmark = (title: string, parseService: IParseService, rounds: number): void => {
     console.log("begin benchmark: " + title);

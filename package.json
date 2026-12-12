@@ -29,7 +29,9 @@
         "run-antlr4": "./scripts/run-npm-runtime.sh antlr4",
         "run-antlr4ts": "./scripts/run-npm-runtime.sh antlr4ts",
         "build-rust": "./scripts/build-rust.sh",
-        "run-rust": "./scripts/run-rust.sh"
+        "run-rust": "./scripts/run-rust.sh",
+        "build-antlr4wasm": "./scripts/build-antlr4wasm.sh",
+        "run-antlr4wasm": "./scripts/run-antlr4wasm.sh"
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",

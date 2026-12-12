@@ -101,7 +101,7 @@ const parseFiles = async (parseService: IParseService, clearDFA: boolean) => {
  *
  * @param title A title for the benchmark.
  * @param parseService The service to use for parsing.
- * @param rounds The number of rounds to run (the wasm target cannot run 6 times, without crashing Node).
+ * @param rounds The number of rounds to run.
  */
 export const runBenchmark = async (title: string, parseService: IParseService, rounds: number): Promise<void> => {
     console.log("begin benchmark: " + title);

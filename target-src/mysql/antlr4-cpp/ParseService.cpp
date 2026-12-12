@@ -19,8 +19,6 @@ static std::set<std::string> charSets{
 
 ParseServiceCpp::ParseServiceCpp(size_t serverVersion) : lexer(&input), tokens(&lexer), parser(&tokens) {
   lexer.charsets = charSets;
-  lexer.serverVersion = serverVersion;
-  parser.serverVersion = serverVersion;
 
   lexer.removeErrorListeners();
   lexer.addErrorListener(&errorListener);
@@ -29,8 +27,18 @@ ParseServiceCpp::ParseServiceCpp(size_t serverVersion) : lexer(&input), tokens(&
   parser.removeErrorListeners();
   parser.addErrorListener(&errorListener);
 
-  lexer.sqlModeFromString("ANSI_QUOTES");
+  configure(serverVersion, "ANSI_QUOTES");
+}
+
+void ParseServiceCpp::configure(size_t serverVersion, const std::string &sqlMode) {
+  lexer.serverVersion = serverVersion;
+  parser.serverVersion = serverVersion;
+  lexer.sqlModeFromString(sqlMode);
   parser.sqlMode = lexer.sqlMode;
+}
+
+const std::string &ParseServiceCpp::lastErrors() const {
+  return errorListener.lastErrors;
 }
 
 void ParseServiceCpp::tokenize(const std::string &text) {

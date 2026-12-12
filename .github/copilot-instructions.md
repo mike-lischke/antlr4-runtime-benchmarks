@@ -76,8 +76,8 @@ Build output never goes into `src/` or `target-src/`:
 
 Every TypeScript target consists of:
 
-- `run-benchmark.ts` — imports the `ParseService`, calls `runBenchmark("<target title>", parseService, 6)` (the WASM
-  target uses 3 and calls `parseService.cleanup()`).
+- `run-benchmark.ts` — imports the `ParseService`, calls `runBenchmark("<target title>", parseService, 6)`; the WASM
+  target calls `parseService.cleanup()` afterwards to release the C++ service inside the module.
 - `ParseService.ts` — implements the family's `IParseService`. One long-lived lexer and parser are created in the
   constructor; for MySQL, `tokenize(text, serverVersion, sqlMode)` swaps the input and fills the token stream (the
   constant folding family's service takes only the text); `errorCheck()` resets and parses those tokens with
@@ -96,9 +96,13 @@ the fixture directory as first argument (then `MYSQL_BENCH_DATA`, then the repo-
 compact report — they are **not** wired into `run-all-benchmarks.ts` and their output does not follow the line protocol
 below.
 
-The WASM target is special: it compiles the shared C++ runtime sources from `build/src/<release>/runtime/Cpp/runtime/src`
-(no private copy), `wasm/` holds the `embind` wrapper and the generated `.js`/`.wasm`/`.d.ts` files, and
-`antlr4-runtime.ts` is a hand-maintained TypeScript shim that loads the module at import time.
+The WebAssembly targets (`target-src/<family>/antlr4wasm/`) are C++ targets compiled with `em++`. `build.sh` compiles
+the generated `*Lexer.cpp`/`*Parser.cpp` and parse service of the C++ target plus the runtime sources from
+`build/src/<release>/runtime/Cpp/runtime/src` into `benchmarks/<family>/antlr4wasm/`, so the only hand-written C++ of
+these targets is `bindings.cpp` — an `embind` wrapper around the C++ parse service (`configure`, `tokenize`,
+`errorCheck`, `lastError`, `clearDFA`, `destroy`). The grammar, including all semantic predicates and lexer actions,
+therefore lives inside the module; `antlr4-runtime.ts` loads the ES module at import time and `ParseService.ts` forwards
+the benchmark calls, which is two crossings per statement.
 
 ### Output protocol — do not break it
 
@@ -122,7 +126,7 @@ end benchmark: <target>
 
 ### Measurement methodology
 
-- One **cold** pass with `clearDFA()` before each file, then five **warm** passes (WASM: two) over the same files.
+- One **cold** pass with `clearDFA()` before each file, then five **warm** passes over the same files.
 - The collector sorts the warm samples per file by the sum of lexing and parsing, drops the two slowest when there are
   more than four samples, and averages the rest.
 - The tables are sorted by total time; each cell shows `lexing⧸parsing⧸total` in milliseconds.
@@ -173,8 +177,9 @@ end benchmark: <target>
 ### Generated, vendored and copied code
 
 - Never edit generated recognizers: `target-src/**/*Lexer.ts`, `target-src/**/*Parser.ts`,
-  `target-src/**/*ParserListener.ts`, `target-src/**/*ParserVisitor.ts`, `target-src/mysql/antlr-rust/src/generated/**`,
-  `target-src/mysql/antlr4wasm/wasm/antlr4-runtime-wasm.{js,d.ts,wasm}`. Regenerate instead.
+  `target-src/**/*ParserListener.ts`, `target-src/**/*ParserVisitor.ts`, `target-src/mysql/antlr-rust/src/generated/**`.
+  Regenerate instead. The WebAssembly modules in `benchmarks/<family>/antlr4wasm/` are build output of
+  `npm run build-antlr4wasm`.
 - There are no vendored runtime copies. Compiled runtimes (C++, WebAssembly, Rust) are downloaded into `build/` and
   built there; the JavaScript/TypeScript runtimes are pinned npm packages from the registry. Never hand-edit runtime
   sources, and never commit anything from `build/`.
@@ -192,6 +197,9 @@ Root:
 - `npm run build-cpp` — builds the C++ runtime from source into `build/antlr4-cpp-runtime`, then both C++ benchmark
   binaries into `benchmarks/<family>/antlr4-cpp/`.
 - `npm run run-cpp` — runs both C++ benchmark binaries (measurement, only on request).
+- `npm run build-antlr4wasm` — compiles the C++ recognizers of both families into WebAssembly modules into
+  `benchmarks/<family>/antlr4wasm/`; needs emscripten (`em++`) and the runtime sources in `build/src/`.
+- `npm run run-antlr4wasm` — runs both WebAssembly benchmarks (measurement, only on request).
 - `npm run run-<runtime>` — runs the benchmarks of a TypeScript runtime (`antlr4`, `antlr4ng`, …) in both families.
 - `npm run render-summary` — regenerates the readme summary block and the charts in `docs/charts/` from
   `benchmark-results.json`.
@@ -201,9 +209,8 @@ Per benchmark (working directory `src/mysql` or `src/ConstantFolding`):
 - `npm run generate-benchmark-parsers` — runs `generate.sh`; needs Java and the `antlr` jars in `<root>/antlr/`, plus
   the `antlr4ng`/`antlr4ts` CLIs from the root `node_modules`. Output goes to `<root>/target-src/<family>/`.
 - `npm run build-cpp` — compiles that family's C++ target with `clang++`; requires `npm run build-cpp` in the root first.
-- `npm run build-cpp-wasm` — MySQL only; needs emscripten (`em++`) and the shared runtime sources in `build/src/`. After
-  generation, the imports in the generated `MySQLLexer.ts`/`MySQLParser.ts` must be changed from
-  `../../../../src/antlr4-runtime.js` to `./antlr4-runtime.js`.
+- `npm run build-antlr4wasm` — compiles that family's C++ recognizers into a WebAssembly module in
+  `benchmarks/<family>/antlr4wasm/`; needs emscripten (`em++`) and the runtime sources in `build/src/`.
 - `npm run run-<target>-benchmark` — runs one target (replace `<target>` with `antlr4`, `antlr4ng`, `antlr4ts`,
   `antlr4wasm`, or `cpp`).
 - `npm run run-all-benchmarks` — runs all wired targets and rewrites `readme.md`.
