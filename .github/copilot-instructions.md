@@ -191,6 +191,9 @@ Root:
 - `npm run build-cpp` — builds the C++ runtime from source into `build/antlr4-cpp-runtime`, then both C++ benchmark
   binaries into `benchmarks/<family>/antlr4-cpp/`.
 - `npm run run-cpp` — runs both C++ benchmark binaries (measurement, only on request).
+- `npm run run-<runtime>` — runs the benchmarks of a TypeScript runtime (`antlr4`, `antlr4ng`, …) in both families.
+- `npm run render-summary` — regenerates the readme summary block and the charts in `docs/charts/` from
+  `benchmark-results.json`.
 
 Per benchmark (working directory `src/mysql` or `src/ConstantFolding`):
 
@@ -230,7 +233,9 @@ Follow [.github/skills/add-benchmark-target/SKILL.md](skills/add-benchmark-targe
 
 ## Documentation
 
-- The root [readme.md](../readme.md) explains the benchmark families, prerequisites and how to run them.
+- The root [readme.md](../readme.md) explains the benchmark families, prerequisites and how to run them, and starts with
+  the result summary. That summary (tables between the `summary` markers plus the charts in `docs/charts/`) is generated
+  from [benchmark-results.json](../benchmark-results.json) by `npm run render-summary`; never hand-edit it.
 - Each family's `readme.md` is generated; the human-maintained part is `readme-template.md`.
 - Target-specific setup lives next to the target (for example the Rust target's `README.md`).
 - When a change makes a documented command wrong, update the documentation in the same change.

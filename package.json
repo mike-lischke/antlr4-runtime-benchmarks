@@ -20,8 +20,9 @@
     "scripts": {
         "tsc:native": "node ./node_modules/typescript-native/bin/tsc",
         "check": "npm run tsc:native -- --noEmit",
-        "lint": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" --max-warnings 0",
-        "lint:fix": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" --fix",
+        "lint": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" \"scripts/**/*.ts\" --max-warnings 0",
+        "lint:fix": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" \"scripts/**/*.ts\" --fix",
+        "render-summary": "node --no-warnings=ExperimentalWarning --loader ts-node/esm scripts/render-summary.ts",
         "build-cpp": "./scripts/build-cpp.sh",
         "run-cpp": "./scripts/run-cpp.sh",
         "run-antlr4ng": "./scripts/run-npm-runtime.sh antlr4ng",

@@ -19,6 +19,7 @@ These rules apply to every AI model or automation working in this repository, in
 - Run a benchmark only when the user asks for it. A finished change, a green type check or a green lint run is no reason to start one — a full run takes minutes and rewrites `readme.md`.
 - Never copy numbers from another machine, another Node.js/V8 version, another runtime version or another run into a table. One table = one machine, one OS, one Node.js version, one runtime version set, one commit and one date.
 - The `run-all-benchmarks.ts` scripts rewrite `readme.md` from `readme-template.md`. That is their job. Never hand-edit the result tables in `src/*/readme.md`; change the template or re-run instead.
+- The summary in the root `readme.md` is generated from `benchmark-results.json` by `npm run render-summary`, together with the charts in `docs/charts/`. Never hand-edit that block; change the data file and re-render.
 - Fixtures under `src/mysql/data/` are frozen: no reformatting, no re-splitting on `$$$`, no added or removed statements. They are what makes results comparable.
 - Two results are intentional and must stay that way: the `antlr4` JavaScript target reports `0 ms` lexing (the runtime cannot separate lexing from parsing or clear its DFA), and the WASM target runs fewer warm rounds because Node.js crashes with more.
 

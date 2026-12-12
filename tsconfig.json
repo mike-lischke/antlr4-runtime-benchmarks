@@ -23,7 +23,8 @@
     },
     "include": [
         "src/**/*.ts",
-        "target-src/**/*.ts"
+        "target-src/**/*.ts",
+        "scripts/**/*.ts"
     ],
     "exclude": [
         "node_modules/**/*.*",

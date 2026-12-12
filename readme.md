@@ -10,25 +10,18 @@ the lexing⧸parsing splits and the cold runs; the tables below only list the su
 All times are milliseconds. The listed values are warm runs (five passes over the fixtures, the two slowest passes
 dropped) and cover lexing plus parsing.
 
+<!-- summary:start -->
 Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `ce07319`, 2026-12-12.
 
 ### MySQL parser
 
-| Runtime | Version | statements.txt | bitrix\_queries\_cut.sql | sakila-data.sql | Total |
+| Runtime | Version | statements.txt | bitrix_queries_cut.sql | sakila-data.sql | Total |
 |:---|---:|---:|---:|---:|---:|
 | antlr4-cpp | 4.13.2 | 51 | 28 | 2104 | **2183** |
 | antlr4ng | 3.0.16 | 114 | 61 | 4350 | **4525** |
 | antlr4 | 4.13.2 | 148 | 71 | 7081 | **7300** |
 
-```mermaid
-xychart-beta
-    title "MySQL parser benchmarks, warm time in ms"
-    x-axis ["antlr4-cpp", "antlr4ng", "antlr4"]
-    y-axis "milliseconds" 0 --> 7500
-    bar "antlr4-cpp" [2183, 0, 0]
-    bar "antlr4ng" [0, 4525, 0]
-    bar "antlr4" [0, 0, 7300]
-```
+![MySQL parser benchmarks](docs/charts/mysql.svg)
 
 ### Constant folding
 
@@ -38,18 +31,13 @@ xychart-beta
 | antlr4ng | 3.0.16 | 151 |
 | antlr4 | 4.13.2 | 160 |
 
-```mermaid
-xychart-beta
-    title "Constant folding benchmarks, warm time in ms"
-    x-axis ["antlr4-cpp", "antlr4ng", "antlr4"]
-    y-axis "milliseconds" 0 --> 200
-    bar "antlr4-cpp" [140, 0, 0]
-    bar "antlr4ng" [0, 151, 0]
-    bar "antlr4" [0, 0, 160]
-```
+![Constant folding benchmarks](docs/charts/constant-folding.svg)
+<!-- summary:end -->
 
-To add a runtime to this overview, measure it (compiled runtimes: `npm run build-<runtime>` first, npm-based runtimes:
-`npm ci`) with `npm run run-<runtime>` and append its warm averages to both tables and the charts.
+The tables and charts are generated: measure a runtime with `npm run run-<runtime>` (compiled runtimes: run
+`npm run build-<runtime>` first), add its warm averages and a bar color to `benchmark-results.json`, then run
+`npm run render-summary`. That rewrites everything between the summary markers in this file and the SVG files in
+`docs/charts/`.
 
 ## Benchmarks Structure
 

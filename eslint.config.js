@@ -34,7 +34,7 @@ export default defineConfig(
         ],
     },
     {
-        files: ["src/**/*.ts", "target-src/**/*.ts"],
+        files: ["src/**/*.ts", "target-src/**/*.ts", "scripts/**/*.ts"],
         plugins: { "@stylistic": stylistic, jsdoc, "prefer-arrow": preferArrow },
         settings: {
             "import-x/resolver-next": [createTypeScriptImportResolver({ project: "tsconfig.json" })],

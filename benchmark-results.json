@@ -1,0 +1,48 @@
+{
+    "environment": {
+        "machine": "Apple M4 Max, 36 GB RAM",
+        "os": "macOS 27.2.1",
+        "date": "2026-12-12",
+        "commit": "ce07319"
+    },
+    "mysqlFixtures": [
+        "statements.txt",
+        "bitrix_queries_cut.sql",
+        "sakila-data.sql"
+    ],
+    "runtimes": [
+        {
+            "name": "antlr4-cpp",
+            "version": "4.13.2",
+            "color": "#4e79a7",
+            "mysql": {
+                "statements.txt": 51,
+                "bitrix_queries_cut.sql": 28,
+                "sakila-data.sql": 2104
+            },
+            "constantFolding": 140
+        },
+        {
+            "name": "antlr4ng",
+            "version": "3.0.16",
+            "color": "#f28e2b",
+            "mysql": {
+                "statements.txt": 114,
+                "bitrix_queries_cut.sql": 61,
+                "sakila-data.sql": 4350
+            },
+            "constantFolding": 151
+        },
+        {
+            "name": "antlr4",
+            "version": "4.13.2",
+            "color": "#59a14f",
+            "mysql": {
+                "statements.txt": 148,
+                "bitrix_queries_cut.sql": 71,
+                "sakila-data.sql": 7081
+            },
+            "constantFolding": 160
+        }
+    ]
+}
