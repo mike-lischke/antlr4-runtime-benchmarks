@@ -2,6 +2,39 @@
 
 This repository consists of various benchmarks that can be used to measure the performance of certain ANTLR4 runtimes in conjunction with a selected grammar. 
 
+## Benchmark Summary
+
+This overview collects one row per runtime as it gets finished. The family readmes hold the full methodology,
+the lexing⧸parsing splits and the cold runs; the tables below only list the sum of lexing and parsing.
+
+All times are milliseconds. The listed values are warm runs (five passes over the fixtures, the two slowest passes
+dropped) and cover lexing plus parsing.
+
+Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `a1d3687`, 2026-12-12.
+
+### MySQL parser
+
+| Runtime | Version | statements.txt | bitrix\_queries\_cut.sql | sakila-data.sql | Total |
+|:---|---:|---:|---:|---:|---:|
+| antlr4-cpp | 4.13.2 | 51 | 28 | 2064 | **2143** |
+
+```mermaid
+xychart-beta
+    title "MySQL parser benchmarks, total warm time in ms"
+    x-axis ["antlr4-cpp"]
+    y-axis "milliseconds" 0 --> 2400
+    bar [2143]
+```
+
+### Constant folding
+
+| Runtime | Version | input |
+|:---|---:|---:|
+| antlr4-cpp | 4.13.2 | 139 |
+
+To add a runtime: build it with `npm run build-<runtime>`, run `npm run run-<runtime>`, and append its warm averages
+to both tables and the chart.
+
 ## Benchmarks Structure
 
 The repository is split by concern:
