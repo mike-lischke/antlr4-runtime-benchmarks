@@ -22,7 +22,7 @@
  */
 
 import {
-    ErrorNode, Interval, ParseTree, ParserRuleContext, RuleContext, TerminalNode, Token, Vocabulary
+    ErrorNode, Interval, ParseTree, ParserRuleContext, RuleContext, TerminalNode, Token, Vocabulary,
 } from "./antlr4-runtime.js";
 
 import MySQLParser, { TextLiteralContext } from "./MySQLParser.js";
@@ -67,7 +67,8 @@ export const getText = (context: RuleContext, convertEscapes: boolean): string =
             const child = context.textStringLiteral(index)!;
             // eslint-disable-next-line no-underscore-dangle
             const token = child._value;
-            if (token.getType() === MySQLParser.DOUBLE_QUOTED_TEXT || token.getType() === MySQLParser.SINGLE_QUOTED_TEXT) {
+            if (token.getType() === MySQLParser.DOUBLE_QUOTED_TEXT
+                || token.getType() === MySQLParser.SINGLE_QUOTED_TEXT) {
                 let text = token.getText() || "''";
                 const quoteChar = text[0];
                 const doubledQuoteChar = quoteChar.repeat(2);
@@ -166,8 +167,11 @@ export const dumpTree = (context: RuleContext, vocabulary: Vocabulary, indentati
             const token = node.getSymbol();
 
             const type = token.getType();
-            const tokenName = type === Token.EOF ? "<EOF>" : (vocabulary.getSymbolicName(token.getType()) ?? "<not found>");
-            result += `(line: ${token.getLine()}, offset: ${token.getCharPositionInLine()}, index: ${token.getTokenIndex()}, ` +
+            const tokenName = type === Token.EOF
+                ? "<EOF>"
+                : (vocabulary.getSymbolicName(token.getType()) ?? "<not found>");
+            result += `(line: ${token.getLine()}, offset: ${token.getCharPositionInLine()}, ` +
+                `index: ${token.getTokenIndex()}, ` +
                 `${tokenName} [${token.getType()}]) ${token.getText() ?? ""}\n`;
         }
     }

@@ -15,7 +15,7 @@ This table contains the results of a cold run of each runtime. Although all file
 |antlr4|0⧸8520⧸8520|0⧸1155⧸1155|0⧸12595⧸12595|0⧸22270⧸22270|
 |antlr4wasm|384⧸3166⧸3550|175⧸921⧸1096|11065⧸26165⧸37230|11624⧸30252⧸41876|
 
-This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times (except for the WASM target, which has no stable memory houshold and crashes Node.js with more than 2 runs). The two slowest runs are then removed (except for the WASM runtime) and an average calculated for the rest.
+This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times (except for the WASM target, which has no stable memory household and crashes Node.js with more than 2 runs). The two slowest runs are then removed (except for the WASM runtime) and an average calculated for the rest.
 
 |🔥|statements.txt|bitrix\_queries\_cut.sql|sakila-data.sql|Total|
 |:---:|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ Both tables are sorted by the total execution time, with the fastest at the top.
 
 ### Notes on the Benchmarks
 
-The numbers were taken on a Mac Studio M1 Max (32GB RAM, 512GB SSD, Sonoma 14.3). There's currently no way to separate out the lexer execution time for the `antl4` TypeScript target. For this reason, the tables only list the total times for this target. Additionally, this runtime has a slight advantage in that it is not possible to clear the DFA.
+The numbers were taken on a Mac Studio M1 Max (32GB RAM, 512GB SSD, Sonoma 14.3). There's currently no way to separate out the lexer execution time for the `antlr4` TypeScript target. For this reason, the tables only list the total times for this target. Additionally, this runtime has a slight advantage in that it is not possible to clear the DFA.
 
 The runtime versions used for the benchmarks are:
 

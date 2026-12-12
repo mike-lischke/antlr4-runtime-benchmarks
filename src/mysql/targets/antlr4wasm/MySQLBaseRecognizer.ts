@@ -25,9 +25,9 @@ import { Parser } from "./antlr4-runtime.js";
 
 import { IMySQLRecognizerCommon, SqlMode } from "./MySQLRecognizerCommon.js";
 
-const ParserExtender = Parser.extend<Parser>("Parser", {});
+const parserExtender = Parser.extend<Parser>("Parser", {});
 
-export default abstract class MySQLBaseRecognizer extends ParserExtender implements IMySQLRecognizerCommon {
+export default abstract class MySQLBaseRecognizer extends parserExtender implements IMySQLRecognizerCommon {
 
     // To parameterize the parsing process.
     public serverVersion = 0;

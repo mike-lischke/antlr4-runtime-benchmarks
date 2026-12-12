@@ -1,4 +1,18 @@
 {
+    "chat.tools.terminal.autoApprove": {
+        "npm run -s check": true,
+        "npm run -s lint": true,
+        "npm run -s lint:fix": true,
+        "npx tsc": true,
+        "npx eslint": true,
+        "git status": true,
+        "git diff": true,
+        "git log": true,
+        "git rev-parse": true,
+        "gh pr view": true,
+        "gh pr diff": true,
+        "gh issue view": true
+    },
     "files.associations": {
         "*.sql": "sql",
         "__bit_reference": "cpp",

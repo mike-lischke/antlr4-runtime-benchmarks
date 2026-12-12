@@ -1,0 +1,46 @@
+# Rules for All AI Agents
+
+These rules apply to every AI model or automation working in this repository, independent of the tool. Read them before the first command.
+
+## The machine belongs to its owner
+
+- Work exclusively inside this repository's folder. Every file an agent reads, creates, changes or deletes lives there — temporary files, backups and scratch data included. Paths outside the repository, the system temp directory among them, need the user's explicit permission for that case; a task alone is not such a permission.
+- Change nothing on this computer without explicit permission from the user. That includes environment variables of a running shell (`export`, assigning `PATH`), dotfiles such as `~/.zshrc`, global tool configuration, package installations (`npm install`, `cargo install`, `rustup`), `sudo` and anything outside this repository.
+- Reading files and printing information is always allowed. Writing files inside the repository is the normal case; everything beyond that needs a request from the user.
+- Announce every step that does more than reading or editing files in the repository — parser generation (`generate.sh`), C++/Rust/WASM builds, benchmark runs, package installations, downloads — and run it only when asked.
+- Pass environment variables per invocation (`VAR=… command`) instead of exporting them for the session.
+- Never name a variable `path` or `PATH` in zsh. Both are bound to the `PATH` array, so `for path in …` empties `PATH` for the rest of the shell session.
+- Use Node.js and TypeScript for repository tooling: the `npm` scripts, `tsc` and `eslint`. Do not use python, perl, sed or awk for logic or file editing. The benchmark targets themselves are written in TypeScript, C++, Rust and Java; build and run them only through their checked-in scripts.
+- Read and change files with the editor tools (`view`, `edit`, `create`). Create a file with `create` and change it with `edit`, including a full rewrite: replace the whole previous content with `edit` instead of deleting and recreating the file. Never delete, move or recreate a file or folder with a shell command (`rm`, `mv`, redirection, heredocs): the IDE's language services cannot follow such changes, so diagnostics go stale. A file that really has to be removed needs the user's explicit instruction. A genuinely new directory may be created with `mkdir` before its first file; everything else uses the editor tools. Shell commands run the project's tooling only.
+
+## Benchmarks are measurements, not tests
+
+- Run a benchmark only when the user asks for it. A finished change, a green type check or a green lint run is no reason to start one — a full run takes minutes and rewrites `readme.md`.
+- Never copy numbers from another machine, another Node.js/V8 version, another runtime version or another run into a table. One table = one machine, one OS, one Node.js version, one runtime version set, one commit and one date.
+- The `run-all-benchmarks.ts` scripts rewrite `readme.md` from `readme-template.md`. That is their job. Never hand-edit the result tables in `src/*/readme.md`; change the template or re-run instead.
+- Fixtures under `src/mysql/data/` are frozen: no reformatting, no re-splitting on `$$$`, no added or removed statements. They are what makes results comparable.
+- Two results are intentional and must stay that way: the `antlr4` JavaScript target reports `0 ms` lexing (the runtime cannot separate lexing from parsing or clear its DFA), and the WASM target runs fewer warm rounds because Node.js crashes with more.
+
+## Generated and vendored code
+
+- Never edit generated recognizers by hand. Patterns: `src/**/*Lexer.ts`, `src/**/*Parser.ts`, `src/**/*ParserListener.ts`, `src/**/*ParserVisitor.ts`, `src/mysql/targets/antlr-rust/src/generated/**` and `src/mysql/targets/antlr4wasm/wasm/antlr4-runtime-wasm.{js,d.ts,wasm}`. Regenerate them instead (`generate.sh`, or the command in the Rust target's readme).
+- `antlr4-cpp-runtime/` (headers and library) and `src/mysql/targets/antlr4wasm/antlr4-cpp-runtime/` are vendored runtime copies. Do not reformat, rename or modernize them.
+- `src/mysql/targets/antlr4wasm/antlr4-runtime.ts` is a hand-maintained shim over the WebAssembly runtime. Changes there only mean something after a WASM build and a run.
+- The `.g4` files are per-target copies of upstream grammars. Do not change grammar semantics to make a benchmark look better or to avoid target-specific code.
+
+## Checks
+
+- `npm run check` — TypeScript check over all targets (`tsc --noEmit`).
+- `npm run lint` — ESLint over `src/**/*.ts`; generated and vendored files are excluded in `.eslintrc.json`.
+- There is no unit-test suite. The only functional verification of a target is a benchmark run, which needs the user's go-ahead.
+- Fix the cause, not the symptom. Never add a suppression (`@ts-ignore`, `// eslint-disable…`, `// spell-checker: disable`) without asking the user first.
+
+## Commits
+
+- Commit only when the user asks for it. A finished task or a green check run is no reason to commit.
+- Show the commit message and wait for approval before committing, even when the user did not ask to review it.
+- Never commit a partially updated `readme.md` result table, build output (`src/mysql/targets/antlr4-cpp/mysql-benchmark`, `src/ConstantFolding/targets/antlr4-cpp/constant-folding-benchmark`, `src/mysql/targets/antlr-rust/target/`) or files that only affect your machine.
+
+## Project conventions
+
+The coding conventions of this repository live in [.github/copilot-instructions.md](.github/copilot-instructions.md). They bind every agent, not only GitHub Copilot.

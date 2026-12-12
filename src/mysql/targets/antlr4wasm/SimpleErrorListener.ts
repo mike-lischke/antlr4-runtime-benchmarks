@@ -5,41 +5,41 @@
 
 import {
     ANTLRErrorListener as AEL, type ATNConfigSet, type ATNSimulator, type BitSet, type Parser,
-    type RecognitionException, type Recognizer, type Token
+    type RecognitionException, type Recognizer, type Token,
 } from "./antlr4-runtime";
 
 import type { IParserErrorInfo } from "../misc/types";
 
-const ANTLRErrorListener = AEL.extend<AEL>("AEL", {});
-type ANTLRErrorListener = InstanceType<typeof ANTLRErrorListener>;
+const antlrErrorListener = AEL.extend<AEL>("AEL", {});
 
-export class SimpleErrorListener extends ANTLRErrorListener {
+export class SimpleErrorListener extends antlrErrorListener {
     public constructor(private errors: IParserErrorInfo[]) {
         super();
     }
 
-    public override syntaxError(recognizer: Recognizer<ATNSimulator>, offendingSymbol: Token | null, line: number,
-        charPositionInLine: number, message: string, e: RecognitionException | null): void {
+    public override syntaxError(_recognizer: Recognizer<ATNSimulator>, offendingSymbol: Token | null, line: number,
+        charPositionInLine: number, message: string, _e: RecognitionException | null): void {
 
-        if (length === 0) {
-            length = 1;
-        }
+        const start = offendingSymbol?.getStartIndex() ?? 0;
+        const stop = offendingSymbol?.getStopIndex() ?? start;
 
         this.errors.push({
             message,
             tokenType: offendingSymbol?.getType() ?? 0,
-            charOffset: offendingSymbol?.getStartIndex() ?? 0,
+            charOffset: start,
             line,
             offset: charPositionInLine,
-            length
+            length: stop - start + 1,
         });
-    };
+    }
 
-    public override reportAmbiguity(recognizer: Parser, /*dfa: DFA,*/ startIndex: number, stopIndex: number, exact: boolean,
-        ambigAlts: BitSet, configs: ATNConfigSet): void { }
-    public override reportAttemptingFullContext(recognizer: Parser, /*dfa: DFA,*/ startIndex: number, stopIndex: number,
-        conflictingAlts: BitSet, configs: ATNConfigSet): void { }
-    public override reportContextSensitivity(recognizer: Parser, /*dfa: DFA,*/ startIndex: number, stopIndex: number,
-        prediction: number, configs: ATNConfigSet): void { }
+    public override reportAmbiguity(_recognizer: Parser, /*dfa: DFA,*/ _startIndex: number, _stopIndex: number,
+        _exact: boolean, _ambigAlts: BitSet, _configs: ATNConfigSet): void { }
+
+    public override reportAttemptingFullContext(_recognizer: Parser, /*dfa: DFA,*/ _startIndex: number,
+        _stopIndex: number, _conflictingAlts: BitSet, _configs: ATNConfigSet): void { }
+
+    public override reportContextSensitivity(_recognizer: Parser, /*dfa: DFA,*/ _startIndex: number,
+        _stopIndex: number, _prediction: number, _configs: ATNConfigSet): void { }
 
 }

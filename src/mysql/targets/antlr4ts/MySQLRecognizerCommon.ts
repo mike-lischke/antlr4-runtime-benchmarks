@@ -65,9 +65,9 @@ export const getText = (context: RuleContext, convertEscapes: boolean): string =
         let result = "";
 
         for (let index = 0; index < (context.children ?? []).length; ++index) {
-            const child = context.textStringLiteral(index)!;
+            const child = context.textStringLiteral(index);
             // eslint-disable-next-line no-underscore-dangle
-            const token = child._value!;
+            const token = child._value;
             if (token.type === MySQLParser.DOUBLE_QUOTED_TEXT || token.type === MySQLParser.SINGLE_QUOTED_TEXT) {
                 let text = token.text || "''";
                 const quoteChar = text[0];
@@ -161,7 +161,7 @@ export const sourceTextForRange = (start: Token | ParseTree, stop: Token | Parse
 
     const stream = startToken?.tokenSource?.inputStream;
     const stopIndex = stop && stopToken ? stopToken.stopIndex : 1e100;
-    let result = stream?.getText(Interval.of(startToken!.startIndex, stopIndex)) || "";
+    let result = stream?.getText(Interval.of(startToken.startIndex, stopIndex)) || "";
     if (keepQuotes || result.length < 2) {
         return result;
     }
@@ -188,5 +188,5 @@ export const sourceTextForRange = (start: Token | ParseTree, stop: Token | Parse
  * @returns The original source text.
  */
 export const sourceTextForContext = (ctx: ParserRuleContext, keepQuotes: boolean): string => {
-    return sourceTextForRange(ctx.start!, ctx.stop!, keepQuotes);
+    return sourceTextForRange(ctx.start, ctx.stop, keepQuotes);
 };

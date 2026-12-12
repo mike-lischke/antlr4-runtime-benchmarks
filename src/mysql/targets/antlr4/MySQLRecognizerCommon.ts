@@ -21,7 +21,7 @@
  * 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
-import { ParseTree, ParserRuleContext, RuleContext, TerminalNode, Token } from "antlr4";
+import { RuleContext } from "antlr4";
 
 import MySQLParser, { TextLiteralContext } from "./MySQLParser.js";
 
@@ -62,7 +62,7 @@ export const getText = (context: RuleContext, convertEscapes: boolean): string =
         let result = "";
 
         for (let index = 0; index < (context.children ?? []).length; ++index) {
-            const child = context.textStringLiteral(index)!;
+            const child = context.textStringLiteral(index);
             // eslint-disable-next-line no-underscore-dangle
             const token = child._value;
             if (token.type === MySQLParser.DOUBLE_QUOTED_TEXT || token.type === MySQLParser.SINGLE_QUOTED_TEXT) {
