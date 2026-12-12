@@ -24,9 +24,7 @@
         "lint:fix": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" --fix",
         "build-cpp": "./scripts/build-cpp.sh",
         "run-cpp": "./scripts/run-cpp.sh",
-        "build-antlr4ng": "./scripts/build-npm-runtime.sh antlr4ng",
         "run-antlr4ng": "./scripts/run-npm-runtime.sh antlr4ng",
-        "build-antlr4": "./scripts/build-npm-runtime.sh antlr4",
         "run-antlr4": "./scripts/run-npm-runtime.sh antlr4"
     },
     "devDependencies": {

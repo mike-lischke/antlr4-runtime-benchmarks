@@ -10,32 +10,46 @@ the lexing⧸parsing splits and the cold runs; the tables below only list the su
 All times are milliseconds. The listed values are warm runs (five passes over the fixtures, the two slowest passes
 dropped) and cover lexing plus parsing.
 
-Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `203d1c5`, 2026-12-12.
+Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `ce07319`, 2026-12-12.
 
 ### MySQL parser
 
 | Runtime | Version | statements.txt | bitrix\_queries\_cut.sql | sakila-data.sql | Total |
 |:---|---:|---:|---:|---:|---:|
-| antlr4-cpp | 4.13.2 | 53 | 30 | 2160 | **2243** |
-| antlr4ng | 3.0.16 | 115 | 61 | 4397 | **4574** |
+| antlr4-cpp | 4.13.2 | 51 | 28 | 2104 | **2183** |
+| antlr4ng | 3.0.16 | 114 | 61 | 4350 | **4525** |
+| antlr4 | 4.13.2 | 148 | 71 | 7081 | **7300** |
 
 ```mermaid
 xychart-beta
-    title "MySQL parser benchmarks, total warm time in ms"
-    x-axis ["antlr4-cpp", "antlr4ng"]
-    y-axis "milliseconds" 0 --> 5000
-    bar [2243, 4574]
+    title "MySQL parser benchmarks, warm time in ms"
+    x-axis ["statements.txt", "bitrix_queries_cut.sql", "sakila-data.sql"]
+    y-axis "milliseconds" 0 --> 7500
+    bar "antlr4-cpp" [51, 28, 2104]
+    bar "antlr4ng" [114, 61, 4350]
+    bar "antlr4" [148, 71, 7081]
 ```
 
 ### Constant folding
 
 | Runtime | Version | input |
 |:---|---:|---:|
-| antlr4-cpp | 4.13.2 | 141 |
-| antlr4ng | 3.0.16 | 152 |
+| antlr4-cpp | 4.13.2 | 140 |
+| antlr4ng | 3.0.16 | 151 |
+| antlr4 | 4.13.2 | 160 |
 
-To add a runtime: build it with `npm run build-<runtime>`, run `npm run run-<runtime>`, and append its warm averages
-to both tables and the chart.
+```mermaid
+xychart-beta
+    title "Constant folding benchmarks, warm time in ms"
+    x-axis ["input"]
+    y-axis "milliseconds" 0 --> 200
+    bar "antlr4-cpp" [140]
+    bar "antlr4ng" [151]
+    bar "antlr4" [160]
+```
+
+To add a runtime to this overview, measure it (compiled runtimes: `npm run build-<runtime>` first, npm-based runtimes:
+`npm ci`) with `npm run run-<runtime>` and append its warm averages to both tables and the charts.
 
 ## Benchmarks Structure
 
@@ -75,9 +89,9 @@ build output stays inside the repository (`build/`, `benchmarks/`, `tmp/`).
 Use Node.js 22.22.2 or later in the 22.x series, or Node.js 24.15.0 or later. Run `npm ci` in the repository root
 before running the TypeScript benchmarks.
 
-These runtimes ship as npm packages, so there is nothing to compile: `npm run build-<runtime>` makes the locked
-version available and `npm run run-<runtime>` runs its benchmarks in both families. Recognizers are generated once
-with the tooling in `antlr/` and `node_modules` and are checked in.
+These runtimes ship as npm packages pinned by `package-lock.json`, so there is nothing to build: `npm ci` installs the
+exact versions and `npm run run-<runtime>` runs the benchmarks of that runtime in both families. Recognizers are
+generated once with the tooling in `antlr/` and `node_modules` and are checked in.
 
 ### C++
 

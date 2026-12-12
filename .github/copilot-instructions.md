@@ -224,8 +224,8 @@ Follow [.github/skills/add-benchmark-target/SKILL.md](skills/add-benchmark-targe
 7. Update `readme-template.md`: runtime versions, notes and prerequisites. Never edit the generated tables.
 8. Add or update the target's build script and its prerequisites in the root `readme.md` when a new toolchain is needed.
    Compiled targets write their binary into `benchmarks/<family>/<runtime>/` and build any runtime they need into `build/`.
-   Give every runtime one `build-<runtime>` and one `run-<runtime>` script in the root `package.json`; the scripts in
-   `scripts/` do the actual work.
+   Compiled runtimes get a `build-<runtime>` and a `run-<runtime>` script in the root `package.json`; npm-based runtimes
+   only get `run-<runtime>` (their packages come from `npm ci`). The scripts in `scripts/` do the actual work.
 9. Run `npm run check` and `npm run lint`; ask before running the benchmark.
 
 ## Documentation
