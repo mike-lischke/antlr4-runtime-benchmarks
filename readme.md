@@ -11,7 +11,7 @@ All times are milliseconds. The listed values are warm runs (five passes over th
 dropped) and cover lexing plus parsing.
 
 <!-- summary:start -->
-Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `3c4f7ce`, 2026-12-12.
+Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `1c240af`, 2026-12-12.
 
 ### MySQL parser
 
@@ -21,6 +21,7 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 | antlr4ng | 3.0.16 | 113 | 60 | 4344 | **4517** |
 | antlr4 | 4.13.2 | 150 | 71 | 7156 | **7377** |
 | antlr4ts | 0.5.0-alpha.4 | 167 | 86 | 7070 | **7323** |
+| antlr-rust | 0.12.0 \* | 81 | 62 | 1831 | **1974** |
 
 ![MySQL parser benchmarks](docs/charts/mysql.svg)
 
@@ -34,6 +35,8 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 | antlr4ts | 0.5.0-alpha.4 | 140 |
 
 ![Constant folding benchmarks](docs/charts/constant-folding.svg)
+
+\* antlr-rust: Not the current release (0.34.0). The runtime moved to a new semantic hook API with a TOML pattern file; this target still uses the 0.12.0 generator and its manifest-based hooks, so the upgrade is still pending.
 <!-- summary:end -->
 
 The tables and charts are generated: measure a runtime with `npm run run-<runtime>` (compiled runtimes: run
@@ -97,6 +100,17 @@ Headers and library end up in `build/antlr4-cpp-runtime/{include,lib}`; the benc
 source in the repository.
 
 Requirements: `clang++` (C++17), `cmake` (3.10 or later), `curl` and a JDK for parser generation.
+
+### Rust
+
+```bash
+npm run build-rust   # builds the Rust MySQL target into benchmarks/mysql/antlr-rust/
+npm run run-rust     # runs it against src/mysql/data
+```
+
+Requirements: a Rust toolchain with Rust 1.95 or later (edition 2024), for example `brew install rust` or rustup.
+Cargo's registry cache, build tree and temp files are redirected into `build/cargo-home`, `build/antlr-rust` and
+`tmp/`, so nothing is written outside the repository. Only the MySQL family has a Rust target.
 
 ### ANTLR tool
 

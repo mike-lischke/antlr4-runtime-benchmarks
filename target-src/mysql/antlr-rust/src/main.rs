@@ -20,8 +20,12 @@ const FILES: [&str; 3] = [
 ];
 
 fn data_dir() -> PathBuf {
-    // Override with MYSQL_BENCH_DATA; defaults to the benchmark repo layout
-    // (src/mysql/data relative to this target dir).
+    // Precedence: first command line argument, then MYSQL_BENCH_DATA, then the
+    // benchmark repo layout (src/mysql/data relative to this target dir).
+    if let Some(arg) = std::env::args().nth(1) {
+        return PathBuf::from(arg);
+    }
+
     std::env::var("MYSQL_BENCH_DATA")
         .map(PathBuf::from)
         .unwrap_or_else(|_| PathBuf::from("../../../src/mysql/data"))

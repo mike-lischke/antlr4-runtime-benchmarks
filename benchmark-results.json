@@ -3,7 +3,7 @@
         "machine": "Apple M4 Max, 36 GB RAM",
         "os": "macOS 27.2.1",
         "date": "2026-12-12",
-        "commit": "3c4f7ce"
+        "commit": "1c240af"
     },
     "mysqlFixtures": [
         "statements.txt",
@@ -54,6 +54,17 @@
                 "sakila-data.sql": 7070
             },
             "constantFolding": 140
+        },
+        {
+            "name": "antlr-rust",
+            "version": "0.12.0",
+            "color": "#76b7b2",
+            "note": "Not the current release (0.34.0). The runtime moved to a new semantic hook API with a TOML pattern file; this target still uses the 0.12.0 generator and its manifest-based hooks, so the upgrade is still pending.",
+            "mysql": {
+                "statements.txt": 81,
+                "bitrix_queries_cut.sql": 62,
+                "sakila-data.sql": 1831
+            }
         }
     ]
 }

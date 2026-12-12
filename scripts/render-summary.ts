@@ -18,11 +18,14 @@ interface IRuntimeResult {
     version: string;
     color: string;
 
+    /** Optional remark, rendered as footnote marker on the version and explained below the tables. */
+    note?: string;
+
     /** Warm lexing + parsing totals per MySQL fixture, in milliseconds. */
     mysql: Record<string, number>;
 
-    /** Warm lexing + parsing total of the constant folding benchmark, in milliseconds. */
-    constantFolding: number;
+    /** Warm lexing + parsing total of the constant folding benchmark, in milliseconds (if the runtime has a target). */
+    constantFolding?: number;
 }
 
 interface IResults {
@@ -133,8 +136,30 @@ const renderChart = (title: string, unit: string, bars: IBar[]): string => {
         `  ${parts.join("\n  ")}\n</svg>\n`;
 };
 
+interface IRuntimeWithConstantFolding extends IRuntimeResult {
+    constantFolding: number;
+}
+
+/**
+ * Selects the runtimes that have a constant folding target.
+ *
+ * @param runtimes All measured runtimes.
+ *
+ * @returns The runtimes with a constant folding result.
+ */
+const runtimesWithConstantFolding = (runtimes: IRuntimeResult[]): IRuntimeWithConstantFolding[] => {
+    return runtimes.filter((runtime): runtime is IRuntimeWithConstantFolding => {
+        return runtime.constantFolding !== undefined;
+    });
+};
+
 const renderTables = (results: IResults): string => {
     const { environment, mysqlFixtures, runtimes } = results;
+    const withConstantFolding = runtimesWithConstantFolding(runtimes);
+
+    const versionCell = (runtime: IRuntimeResult): string => {
+        return runtime.note ? `${runtime.version} \\*` : runtime.version;
+    };
 
     const lines: string[] = [];
     lines.push(`Environment of this measurement: ${environment.machine}, ${environment.os}, ` +
@@ -143,16 +168,16 @@ const renderTables = (results: IResults): string => {
     lines.push("", "### MySQL parser", "");
     lines.push(`| Runtime | Version | ${mysqlFixtures.join(" | ")} | Total |`);
     lines.push(`|:---|---:|${mysqlFixtures.map(() => {
-        return "---:"; 
+        return "---:";
     }).join("|")}|---:|`);
     for (const runtime of runtimes) {
         const values = mysqlFixtures.map((fixture) => {
-            return runtime.mysql[fixture]; 
+            return runtime.mysql[fixture];
         });
         const total = values.reduce((sum, value) => {
-            return sum + value; 
+            return sum + value;
         }, 0);
-        lines.push(`| ${runtime.name} | ${runtime.version} | ${values.join(" | ")} | **${total}** |`);
+        lines.push(`| ${runtime.name} | ${versionCell(runtime)} | ${values.join(" | ")} | **${total}** |`);
     }
 
     lines.push("", `![MySQL parser benchmarks](docs/charts/mysql.svg)`);
@@ -160,11 +185,24 @@ const renderTables = (results: IResults): string => {
     lines.push("", "### Constant folding", "");
     lines.push("| Runtime | Version | input |");
     lines.push("|:---|---:|---:|");
-    for (const runtime of runtimes) {
-        lines.push(`| ${runtime.name} | ${runtime.version} | ${runtime.constantFolding} |`);
+    for (const runtime of withConstantFolding) {
+        lines.push(`| ${runtime.name} | ${versionCell(runtime)} | ${runtime.constantFolding} |`);
     }
 
     lines.push("", `![Constant folding benchmarks](docs/charts/constant-folding.svg)`);
+
+    const noted = runtimes.filter((runtime) => {
+        return runtime.note !== undefined;
+    });
+
+    if (noted.length > 0) {
+        lines.push("");
+        for (const runtime of noted) {
+            lines.push(`\\* ${runtime.name}: ${runtime.note}`, "");
+        }
+
+        lines.pop();
+    }
 
     return lines.join("\n");
 };
@@ -184,7 +222,7 @@ writeFileSync(join(chartDir, "mysql.svg"), renderChart("MySQL parser benchmarks,
 
 writeFileSync(join(chartDir, "constant-folding.svg"),
     renderChart("Constant folding benchmarks, warm time in ms", "milliseconds",
-        results.runtimes.map((runtime) => {
+        runtimesWithConstantFolding(results.runtimes).map((runtime) => {
             return { label: runtime.name, value: runtime.constantFolding, color: runtime.color };
         })));
 
