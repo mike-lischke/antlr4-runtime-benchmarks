@@ -90,10 +90,11 @@ Every TypeScript target consists of:
 
 The C++ targets mirror the same lifecycle in `main.cpp` + `ParseServiceCpp` and print the same output format. They link
 the runtime statically from `build/antlr4-cpp-runtime` and are started with the fixture directory as first argument
-(`main.cpp` defaults to `data`). The Rust target (`target-src/mysql/antlr-rust/`) is standalone: `build.sh` runs
-`cargo build --release`, the binary reads `../../../src/mysql/data` (override with `MYSQL_BENCH_DATA`), and it prints
-its own compact report — it is **not** wired into `run-all-benchmarks.ts` and its output does not follow the line
-protocol below.
+(`main.cpp` defaults to `data`). The Rust targets (`target-src/<family>/antlr-rust/`) are standalone: `build.sh` runs
+`cargo build --release` with `CARGO_HOME`/`CARGO_TARGET_DIR`/`TMPDIR` redirected into the repository, the binary takes
+the fixture directory as first argument (then `MYSQL_BENCH_DATA`, then the repo-relative default), and it prints its own
+compact report — they are **not** wired into `run-all-benchmarks.ts` and their output does not follow the line protocol
+below.
 
 The WASM target is special: it compiles the shared C++ runtime sources from `build/src/<release>/runtime/Cpp/runtime/src`
 (no private copy), `wasm/` holds the `embind` wrapper and the generated `.js`/`.wasm`/`.d.ts` files, and
@@ -206,7 +207,8 @@ Per benchmark (working directory `src/mysql` or `src/ConstantFolding`):
 - `npm run run-<target>-benchmark` — runs one target (replace `<target>` with `antlr4`, `antlr4ng`, `antlr4ts`,
   `antlr4wasm`, or `cpp`).
 - `npm run run-all-benchmarks` — runs all wired targets and rewrites `readme.md`.
-- `cd ../../target-src/mysql/antlr-rust && ./build.sh && ./target/release/mysql-benchmark` — standalone Rust target.
+- `npm run build-rust` — builds both Rust targets into `benchmarks/<family>/antlr-rust/`.
+- `npm run run-rust` — runs both Rust benchmarks (measurement, only on request).
 
 `.vscode/launch.json` has launch configurations for the MySQL suite and a single target. `.vscode/tasks.json` has a
 `tsc: watch` build task.

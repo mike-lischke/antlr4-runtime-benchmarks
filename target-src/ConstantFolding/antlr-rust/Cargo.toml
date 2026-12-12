@@ -1,0 +1,17 @@
+[package]
+name = "constant_folding_bench"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Same runtime as the MySQL Rust target (see that target's readme for the pending 0.34.0 port).
+[dependencies]
+antlr-rust-runtime = "0.12.0"
+
+[[bin]]
+name = "constant-folding-benchmark"
+path = "src/main.rs"
+
+[profile.release]
+lto = true
+codegen-units = 1

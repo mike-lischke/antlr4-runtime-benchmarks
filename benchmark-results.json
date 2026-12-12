@@ -64,7 +64,8 @@
                 "statements.txt": 81,
                 "bitrix_queries_cut.sql": 62,
                 "sakila-data.sql": 1831
-            }
+            },
+            "constantFolding": 58
         }
     ]
 }

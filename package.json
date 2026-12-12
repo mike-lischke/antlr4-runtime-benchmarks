@@ -28,8 +28,8 @@
         "run-antlr4ng": "./scripts/run-npm-runtime.sh antlr4ng",
         "run-antlr4": "./scripts/run-npm-runtime.sh antlr4",
         "run-antlr4ts": "./scripts/run-npm-runtime.sh antlr4ts",
-        "build-rust": "./target-src/mysql/antlr-rust/build.sh",
-        "run-rust": "./benchmarks/mysql/antlr-rust/mysql-benchmark src/mysql/data"
+        "build-rust": "./scripts/build-rust.sh",
+        "run-rust": "./scripts/run-rust.sh"
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",

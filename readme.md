@@ -33,6 +33,7 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 | antlr4ng | 3.0.16 | 149 |
 | antlr4 | 4.13.2 | 171 |
 | antlr4ts | 0.5.0-alpha.4 | 140 |
+| antlr-rust | 0.12.0 \* | 58 |
 
 ![Constant folding benchmarks](docs/charts/constant-folding.svg)
 
@@ -104,13 +105,13 @@ Requirements: `clang++` (C++17), `cmake` (3.10 or later), `curl` and a JDK for p
 ### Rust
 
 ```bash
-npm run build-rust   # builds the Rust MySQL target into benchmarks/mysql/antlr-rust/
-npm run run-rust     # runs it against src/mysql/data
+npm run build-rust   # builds both Rust targets into benchmarks/<family>/antlr-rust/
+npm run run-rust     # runs both against src/mysql/data and the generated constant folding input
 ```
 
 Requirements: a Rust toolchain with Rust 1.95 or later (edition 2024), for example `brew install rust` or rustup.
-Cargo's registry cache, build tree and temp files are redirected into `build/cargo-home`, `build/antlr-rust` and
-`tmp/`, so nothing is written outside the repository. Only the MySQL family has a Rust target.
+Cargo's registry cache, build tree and temp files are redirected into `build/cargo-home`, `build/antlr-rust*` and
+`tmp/`, so nothing is written outside the repository.
 
 ### ANTLR tool
 
