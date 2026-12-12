@@ -23,11 +23,11 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 ```mermaid
 xychart-beta
     title "MySQL parser benchmarks, warm time in ms"
-    x-axis ["statements.txt", "bitrix_queries_cut.sql", "sakila-data.sql"]
+    x-axis ["antlr4-cpp", "antlr4ng", "antlr4"]
     y-axis "milliseconds" 0 --> 7500
-    bar "antlr4-cpp" [51, 28, 2104]
-    bar "antlr4ng" [114, 61, 4350]
-    bar "antlr4" [148, 71, 7081]
+    bar "antlr4-cpp" [2183, 0, 0]
+    bar "antlr4ng" [0, 4525, 0]
+    bar "antlr4" [0, 0, 7300]
 ```
 
 ### Constant folding
@@ -41,11 +41,11 @@ xychart-beta
 ```mermaid
 xychart-beta
     title "Constant folding benchmarks, warm time in ms"
-    x-axis ["input"]
+    x-axis ["antlr4-cpp", "antlr4ng", "antlr4"]
     y-axis "milliseconds" 0 --> 200
-    bar "antlr4-cpp" [140]
-    bar "antlr4ng" [151]
-    bar "antlr4" [160]
+    bar "antlr4-cpp" [140, 0, 0]
+    bar "antlr4ng" [0, 151, 0]
+    bar "antlr4" [0, 0, 160]
 ```
 
 To add a runtime to this overview, measure it (compiled runtimes: `npm run build-<runtime>` first, npm-based runtimes:
