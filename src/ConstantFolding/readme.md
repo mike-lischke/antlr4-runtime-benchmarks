@@ -10,27 +10,27 @@ This table contains the results of a cold run of each runtime. Although all file
 
 |❄️|input|Total|
 |:---:|---:|---:|
-|antlr4-cpp|117⧸24⧸141|117⧸24⧸141|
-|antlr4ts|109⧸44⧸153|109⧸44⧸153|
-|antlr4wasm|118⧸44⧸162|118⧸44⧸162|
-|antlr4|0⧸164⧸164|0⧸164⧸164|
-|antlr4ng|136⧸44⧸180|136⧸44⧸180|
+|antlr4-cpp|116⧸25⧸141|116⧸25⧸141|
+|antlr4ts|107⧸44⧸151|107⧸44⧸151|
+|antlr4|0⧸157⧸157|0⧸157⧸157|
+|antlr4wasm|116⧸44⧸160|116⧸44⧸160|
+|antlr4ng|126⧸63⧸189|126⧸63⧸189|
 
 This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times. The two slowest runs are then removed and an average calculated for the rest.
 
 |🔥|input|Total|
 |:---:|---:|---:|
 |antlr4wasm|101⧸28⧸129|101⧸28⧸129|
-|antlr4ts|98⧸43⧸141|98⧸43⧸141|
-|antlr4-cpp|119⧸28⧸146|119⧸28⧸146|
-|antlr4ng|123⧸38⧸161|123⧸38⧸161|
-|antlr4|0⧸166⧸166|0⧸166⧸166|
+|antlr4ts|95⧸43⧸137|95⧸43⧸137|
+|antlr4-cpp|115⧸26⧸141|115⧸26⧸141|
+|antlr4ng|117⧸37⧸154|117⧸37⧸154|
+|antlr4|0⧸162⧸162|0⧸162⧸162|
 
 Both tables are sorted by the total execution time, with the fastest at the top. However, because of the simple grammar used for these benchmarks the results are very close to each other (including C++) so that the order can easily change on the next run of the benchmarks.
 
 ### Notes on the Benchmarks
 
-The numbers were taken on a Mac Studio M1 Max (32GB RAM, 512GB SSD, Sonoma 14.3). There's currently no way to separate out the lexer execution time for the `antlr4` TypeScript target. For this reason, the tables only list the total times for this target. Additionally, this runtime has a slight advantage in that it is not possible to clear the DFA.
+The numbers were taken on the machine, OS and date listed in the environment line of the [benchmark summary](../../readme.md#benchmark-summary). There's currently no way to separate out the lexer execution time for the `antlr4` TypeScript target. For this reason, the tables only list the total times for this target. Additionally, this runtime has a slight advantage in that it is not possible to clear the DFA.
 
 The runtime versions used for the benchmarks are:
 

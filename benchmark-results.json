@@ -3,7 +3,7 @@
         "machine": "Apple M4 Max, 36 GB RAM",
         "os": "macOS 27.2.1",
         "date": "2026-12-12",
-        "commit": "50ae888"
+        "commit": "16e23e5"
     },
     "mysqlFixtures": [
         "statements.txt",
@@ -16,11 +16,11 @@
             "version": "4.13.2",
             "color": "#4e79a7",
             "mysql": {
-                "statements.txt": 54,
-                "bitrix_queries_cut.sql": 30,
-                "sakila-data.sql": 2135
+                "statements.txt": 53,
+                "bitrix_queries_cut.sql": 29,
+                "sakila-data.sql": 2120
             },
-            "constantFolding": 146
+            "constantFolding": 141
         },
         {
             "name": "antlr4wasm",
@@ -30,7 +30,7 @@
             "mysql": {
                 "statements.txt": 72,
                 "bitrix_queries_cut.sql": 37,
-                "sakila-data.sql": 2351
+                "sakila-data.sql": 2329
             },
             "constantFolding": 129
         },
@@ -41,31 +41,31 @@
             "mysql": {
                 "statements.txt": 113,
                 "bitrix_queries_cut.sql": 60,
-                "sakila-data.sql": 4354
+                "sakila-data.sql": 4304
             },
-            "constantFolding": 161
+            "constantFolding": 154
         },
         {
             "name": "antlr4",
             "version": "4.13.2",
             "color": "#59a14f",
             "mysql": {
-                "statements.txt": 151,
-                "bitrix_queries_cut.sql": 72,
-                "sakila-data.sql": 7262
+                "statements.txt": 145,
+                "bitrix_queries_cut.sql": 70,
+                "sakila-data.sql": 6701
             },
-            "constantFolding": 166
+            "constantFolding": 162
         },
         {
             "name": "antlr4ts",
             "version": "0.5.0-alpha.4",
             "color": "#b07aa1",
             "mysql": {
-                "statements.txt": 175,
-                "bitrix_queries_cut.sql": 89,
-                "sakila-data.sql": 7410
+                "statements.txt": 166,
+                "bitrix_queries_cut.sql": 85,
+                "sakila-data.sql": 6917
             },
-            "constantFolding": 141
+            "constantFolding": 137
         },
         {
             "name": "antlr-rust",

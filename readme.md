@@ -11,17 +11,17 @@ All times are milliseconds. The listed values are warm runs (five passes over th
 dropped) and cover lexing plus parsing.
 
 <!-- summary:start -->
-Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `50ae888`, 2026-12-12.
+Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `16e23e5`, 2026-12-12.
 
 ### MySQL parser
 
 | Runtime | Version | statements.txt | bitrix_queries_cut.sql | sakila-data.sql | Total |
 |:---|---:|---:|---:|---:|---:|
-| antlr4-cpp | 4.13.2 | 54 | 30 | 2135 | **2219** |
-| antlr4wasm | 4.13.2 \* | 72 | 37 | 2351 | **2460** |
-| antlr4ng | 3.0.16 | 113 | 60 | 4354 | **4527** |
-| antlr4 | 4.13.2 | 151 | 72 | 7262 | **7485** |
-| antlr4ts | 0.5.0-alpha.4 | 175 | 89 | 7410 | **7674** |
+| antlr4-cpp | 4.13.2 | 53 | 29 | 2120 | **2202** |
+| antlr4wasm | 4.13.2 \* | 72 | 37 | 2329 | **2438** |
+| antlr4ng | 3.0.16 | 113 | 60 | 4304 | **4477** |
+| antlr4 | 4.13.2 | 145 | 70 | 6701 | **6916** |
+| antlr4ts | 0.5.0-alpha.4 | 166 | 85 | 6917 | **7168** |
 | antlr-rust | 0.12.0 \* | 81 | 62 | 1831 | **1974** |
 
 ![MySQL parser benchmarks](docs/charts/mysql.svg)
@@ -30,11 +30,11 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 
 | Runtime | Version | input |
 |:---|---:|---:|
-| antlr4-cpp | 4.13.2 | 146 |
+| antlr4-cpp | 4.13.2 | 141 |
 | antlr4wasm | 4.13.2 \* | 129 |
-| antlr4ng | 3.0.16 | 161 |
-| antlr4 | 4.13.2 | 166 |
-| antlr4ts | 0.5.0-alpha.4 | 141 |
+| antlr4ng | 3.0.16 | 154 |
+| antlr4 | 4.13.2 | 162 |
+| antlr4ts | 0.5.0-alpha.4 | 137 |
 | antlr-rust | 0.12.0 \* | 58 |
 
 ![Constant folding benchmarks](docs/charts/constant-folding.svg)

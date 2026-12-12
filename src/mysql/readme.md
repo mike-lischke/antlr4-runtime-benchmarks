@@ -9,27 +9,27 @@ This table contains the results of a cold run of each runtime. Although all file
 
 |❄️|statements.txt|bitrix\_queries\_cut.sql|sakila-data.sql|Total|
 |:---:|---:|---:|---:|---:|
-|antlr4-cpp|51⧸590⧸641|22⧸120⧸142|1901⧸286⧸2187|1974⧸996⧸2970|
-|antlr4wasm|72⧸663⧸735|32⧸141⧸173|2219⧸331⧸2550|2323⧸1135⧸3458|
-|antlr4ng|119⧸1346⧸1465|49⧸264⧸313|3886⧸479⧸4365|4054⧸2089⧸6143|
-|antlr4ts|215⧸1998⧸2213|89⧸377⧸466|7234⧸299⧸7533|7538⧸2674⧸10212|
-|antlr4|0⧸4529⧸4529|0⧸505⧸505|0⧸7292⧸7292|0⧸12326⧸12326|
+|antlr4-cpp|52⧸587⧸639|23⧸120⧸143|1846⧸291⧸2137|1921⧸998⧸2919|
+|antlr4wasm|72⧸677⧸749|30⧸137⧸167|2209⧸320⧸2529|2311⧸1134⧸3445|
+|antlr4ng|120⧸1346⧸1466|47⧸259⧸306|3813⧸474⧸4287|3980⧸2079⧸6059|
+|antlr4ts|206⧸1978⧸2184|83⧸374⧸457|6652⧸288⧸6940|6941⧸2640⧸9581|
+|antlr4|0⧸4312⧸4312|0⧸485⧸485|0⧸6690⧸6690|0⧸11487⧸11487|
 
 This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times. The two slowest runs are then removed and an average calculated for the rest.
 
 |🔥|statements.txt|bitrix\_queries\_cut.sql|sakila-data.sql|Total|
 |:---:|---:|---:|---:|---:|
-|antlr4-cpp|41⧸13⧸54|20⧸10⧸30|1872⧸264⧸2135|1933⧸287⧸2219|
-|antlr4wasm|52⧸20⧸72|25⧸12⧸37|2107⧸243⧸2351|2184⧸276⧸2460|
-|antlr4ng|82⧸32⧸113|40⧸20⧸60|3907⧸446⧸4354|4029⧸498⧸4527|
-|antlr4|0⧸151⧸151|0⧸72⧸72|0⧸7262⧸7262|0⧸7485⧸7485|
-|antlr4ts|150⧸25⧸175|73⧸16⧸89|7148⧸263⧸7410|7371⧸304⧸7675|
+|antlr4-cpp|40⧸13⧸53|20⧸9⧸29|1860⧸259⧸2120|1921⧸281⧸2202|
+|antlr4wasm|52⧸21⧸72|25⧸12⧸37|2096⧸233⧸2329|2172⧸266⧸2438|
+|antlr4ng|82⧸31⧸113|39⧸21⧸60|3863⧸442⧸4304|3983⧸494⧸4477|
+|antlr4|0⧸145⧸145|0⧸70⧸70|0⧸6701⧸6701|0⧸6916⧸6916|
+|antlr4ts|140⧸26⧸166|69⧸16⧸85|6665⧸251⧸6917|6874⧸293⧸7167|
 
 Both tables are sorted by the total execution time, with the fastest at the top.
 
 ### Notes on the Benchmarks
 
-The numbers were taken on a Mac Studio M1 Max (32GB RAM, 512GB SSD, Sonoma 14.3). There's currently no way to separate out the lexer execution time for the `antlr4` TypeScript target. For this reason, the tables only list the total times for this target. Additionally, this runtime has a slight advantage in that it is not possible to clear the DFA.
+The numbers were taken on the machine, OS and date listed in the environment line of the [benchmark summary](../../readme.md#benchmark-summary). There's currently no way to separate out the lexer execution time for the `antlr4` TypeScript target. For this reason, the tables only list the total times for this target. Additionally, this runtime has a slight advantage in that it is not possible to clear the DFA.
 
 The runtime versions used for the benchmarks are:
 
