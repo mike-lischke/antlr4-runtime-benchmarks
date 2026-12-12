@@ -88,7 +88,7 @@ export class ParseService implements IParseService {
         this.parser.serverVersion = this.lexer.serverVersion;
         this.parser.sqlModes = this.lexer.sqlModes;
 
-        const tree = this.parser.query();
+        const tree = this.parser.query() as ReturnType<MySQLParser["query"]> | null;
         tree?.delete();
 
         flushPendingDeletes();

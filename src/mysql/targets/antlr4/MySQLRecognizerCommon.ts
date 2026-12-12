@@ -63,7 +63,6 @@ export const getText = (context: RuleContext, convertEscapes: boolean): string =
 
         for (let index = 0; index < (context.children ?? []).length; ++index) {
             const child = context.textStringLiteral(index);
-            // eslint-disable-next-line no-underscore-dangle
             const token = child._value;
             if (token.type === MySQLParser.DOUBLE_QUOTED_TEXT || token.type === MySQLParser.SINGLE_QUOTED_TEXT) {
                 let text = token.text || "''";
@@ -120,10 +119,13 @@ export const getText = (context: RuleContext, convertEscapes: boolean): string =
                     pendingEscape = true;
                     continue;
                 }
+
                 result += c;
             }
 
-            if (pendingEscape) { result += "\\"; }
+            if (pendingEscape) {
+                result += "\\";
+            }
         }
 
         return result;

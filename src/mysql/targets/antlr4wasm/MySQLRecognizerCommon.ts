@@ -22,7 +22,8 @@
  */
 
 import {
-    ErrorNode, Interval, ParseTree, ParserRuleContext, RuleContext, TerminalNode, Token, Vocabulary,
+    type CharStream, ErrorNode, Interval, ParseTree, ParserRuleContext, RuleContext, TerminalNode, Token,
+    type TokenSource, Vocabulary,
 } from "./antlr4-runtime.js";
 
 import MySQLParser, { TextLiteralContext } from "./MySQLParser.js";
@@ -65,7 +66,6 @@ export const getText = (context: RuleContext, convertEscapes: boolean): string =
 
         for (let index = 0; index < context.getChildren().size(); ++index) {
             const child = context.textStringLiteral(index)!;
-            // eslint-disable-next-line no-underscore-dangle
             const token = child._value;
             if (token.getType() === MySQLParser.DOUBLE_QUOTED_TEXT
                 || token.getType() === MySQLParser.SINGLE_QUOTED_TEXT) {
@@ -123,10 +123,13 @@ export const getText = (context: RuleContext, convertEscapes: boolean): string =
                     pendingEscape = true;
                     continue;
                 }
+
                 result += c;
             }
 
-            if (pendingEscape) { result += "\\"; }
+            if (pendingEscape) {
+                result += "\\";
+            }
         }
 
         return result;
@@ -158,13 +161,17 @@ export const dumpTree = (context: RuleContext, vocabulary: Vocabulary, indentati
                 result += dumpTree(child, vocabulary, indentation.length < 100 ? indentation + " " : indentation);
             }
         } else {
-            // A terminal node.
+            if (!(child instanceof TerminalNode)) {
+                throw new TypeError("Expected a terminal node.");
+            }
+
             result += indentation;
 
-            const node = child as TerminalNode;
-            if (child instanceof ErrorNode) { result += "Syntax Error: "; }
+            if (child instanceof ErrorNode) {
+                result += "Syntax Error: ";
+            }
 
-            const token = node.getSymbol();
+            const token = child.getSymbol();
 
             const type = token.getType();
             const tokenName = type === Token.EOF
@@ -172,7 +179,7 @@ export const dumpTree = (context: RuleContext, vocabulary: Vocabulary, indentati
                 : (vocabulary.getSymbolicName(token.getType()) ?? "<not found>");
             result += `(line: ${token.getLine()}, offset: ${token.getCharPositionInLine()}, ` +
                 `index: ${token.getTokenIndex()}, ` +
-                `${tokenName} [${token.getType()}]) ${token.getText() ?? ""}\n`;
+                `${tokenName} [${token.getType()}]) ${token.getText()}\n`;
         }
     }
 
@@ -188,24 +195,20 @@ export const dumpTree = (context: RuleContext, vocabulary: Vocabulary, indentati
  *
  * @returns The text from the given range.
  */
-export const sourceTextForRange = (start: Token | ParseTree, stop: Token | ParseTree | undefined,
+export const sourceTextForRange = (
+    start: Token | TerminalNode | ParserRuleContext, stop: Token | TerminalNode | ParserRuleContext | undefined,
     keepQuotes: boolean): string => {
 
-    const isToken = (start as Token).getType() !== undefined;
+    const startToken = start instanceof TerminalNode ? start.getSymbol()
+        : start instanceof ParserRuleContext ? start.getStart() : start;
+    const stopToken = stop instanceof TerminalNode ? stop.getSymbol()
+        : stop instanceof ParserRuleContext ? stop.getStart() : stop;
 
-    let startToken = start as Token;
-    if (!isToken) {
-        startToken = (start instanceof TerminalNode) ? start.getSymbol() : (start as ParserRuleContext).getStart();
-    }
-
-    let stopToken = stop as Token;
-    if (!isToken) { // start + stop must either both Token or ParseTree instances.
-        stopToken = (stop instanceof TerminalNode) ? stop.getSymbol() : (stop as ParserRuleContext).getStart();
-    }
-
-    const stream = startToken.getTokenSource()?.getInputStream();
-    const stopIndex = stop ? stopToken.getStopIndex() : 1e100;
-    let result = stream?.getText(new Interval(startToken.getStartIndex(), stopIndex)) || "";
+    // The generated declarations omit null for these C++ pointer return values.
+    const tokenSource = startToken.getTokenSource() as TokenSource | null;
+    const stream = tokenSource?.getInputStream() as CharStream | null | undefined;
+    const stopIndex = stopToken?.getStopIndex() ?? 1e100;
+    let result = stream?.getText(new Interval(startToken.getStartIndex(), stopIndex)) ?? "";
     if (keepQuotes || result.length < 2) {
         return result;
     }
@@ -277,7 +280,7 @@ export const getPrevious = (tree: ParseTree): ParseTree | undefined => {
             }
 
             walker = sibling;
-            while (walker?.getChildren().size() > 0) { // Walk down to the last child node.
+            while (walker.getChildren().size() > 0) { // Walk down to the last child node.
                 walker = walker.getChildren().get(walker.getChildren().size() - 1);
             }
 
@@ -345,6 +348,7 @@ export const getNext = (tree: ParseTree): ParseTree | undefined => {
 
             return getNext(sibling);
         }
+
         run = run.getParent() ?? undefined;
     } while (run);
 
@@ -406,8 +410,10 @@ const treeContainsPosition = (node: ParseTree, position: number): boolean => {
         return node.getSymbol().getStartIndex() <= position && position <= node.getSymbol().getStopIndex();
     }
 
-    if (node instanceof ParserRuleContext && node.getStop()) {
-        return node.getStart().getStartIndex() <= position && position <= node.getStop().getStopIndex();
+    if (node instanceof ParserRuleContext) {
+        const stop = node.getStop() as Token | null;
+
+        return stop !== null && node.getStart().getStartIndex() <= position && position <= stop.getStopIndex();
     }
 
     return false;

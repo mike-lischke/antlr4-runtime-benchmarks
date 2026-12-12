@@ -3,9 +3,7 @@
  * Licensed under the MIT License. See License.txt in the project root for license information.
  */
 
-/* eslint-disable no-underscore-dangle */
-
-import { BailErrorStrategy, CharStreams, CommonTokenStream, PredictionMode } from "antlr4";
+import { BailErrorStrategy, CharStreams, CommonTokenStream, type ErrorStrategy, PredictionMode } from "antlr4";
 
 import { type IParseService, type IParserErrorInfo } from "../misc/types.js";
 import { SimpleErrorListener } from "./SimpleErrorListener.js";
@@ -92,7 +90,9 @@ export class ParseService implements IParseService {
 
         // First parse with the bail error strategy to get quick feedback for correct queries.
         // Note: there's no need to delete the strategy instance. The error handler will take care.
-        parser._errHandler = new BailErrorStrategy();
+        // The runtime accepts the ErrorStrategy contract; DefaultErrorStrategy implements it structurally.
+        const errorStrategy: Pick<ErrorStrategy, keyof ErrorStrategy> = new BailErrorStrategy();
+        parser._errHandler = errorStrategy;
         parser._interp.predictionMode = PredictionMode.SLL;
 
         parser.r();

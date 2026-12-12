@@ -3,6 +3,8 @@
  * Licensed under the MIT License. See License.txt in the project root for license information.
  */
 
+import nodeProcess from "node:process";
+
 export type TargetResults = Map<string, Array<[number, number]>>; // File name -> [lexing time, parsing time]
 export const targetMap = new Map<string, TargetResults>(); // Target name -> TargetResults
 
@@ -31,10 +33,10 @@ export const startSpinner = (): NodeJS.Timeout => {
     const spinner = ["/", "-", "\\", "|"];
     let i = 0;
 
-    process.stdout.write("\u001B[?25l"); // Hide the cursor.
+    nodeProcess.stdout.write("\u001B[?25l"); // Hide the cursor.
 
     return setInterval(() => {
-        process.stdout.write("\r" + spinner[i++]);
+        nodeProcess.stdout.write("\r" + spinner[i++]);
         i &= 3; // This will cycle through the spinner array
     }, 100);
 };
@@ -46,6 +48,6 @@ export const startSpinner = (): NodeJS.Timeout => {
  */
 export const stopSpinner = (spinnerInterval: NodeJS.Timeout): void => {
     clearInterval(spinnerInterval);
-    process.stdout.write("\r✔\n");
-    process.stdout.write("\u001B[?25h"); // Show the cursor again.
+    nodeProcess.stdout.write("\r✔\n");
+    nodeProcess.stdout.write("\u001B[?25h"); // Show the cursor again.
 };

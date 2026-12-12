@@ -27,8 +27,8 @@ The numbers were taken on a Mac Studio M1 Max (32GB RAM, 512GB SSD, Sonoma 14.3)
 The runtime versions used for the benchmarks are:
 
     antlr4-cpp: 4.13.1
-    antlr4: 4.13.1-patch-1
-    antlr4ng: 3.0.4
+    antlr4: 4.13.2
+    antlr4ng: 3.0.16
     antlr4ts: 0.5.0-alpha.4
 
 ## Running the Benchmarks

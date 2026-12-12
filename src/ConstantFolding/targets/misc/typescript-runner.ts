@@ -25,7 +25,9 @@ inputLines.push(inputElements.join(" "));
 // Add more lines with the same tokens but in random order.
 for (let i = 0; i < 10000; ++i) {
     const shuffled = inputElements.slice();
-    shuffled.sort(() => { return Math.random() - 0.5; });
+    shuffled.sort(() => {
+        return Math.random() - 0.5;
+    });
     inputLines.push(shuffled.join(" "));
 }
 

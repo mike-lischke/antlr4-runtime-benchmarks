@@ -23,8 +23,6 @@ export interface IParseService {
      * Initializes the lexer with a new string and lets the tokenizer load all tokens.
      *
      * @param text The text to tokenize.
-     * @param serverVersion The version of the MySQL server to use for parsing.
-     * @param sqlMode The current SQL mode in the server.
      */
     tokenize(text: string): void;
 

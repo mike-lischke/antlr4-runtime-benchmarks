@@ -3,20 +3,18 @@
  * Licensed under the MIT License. See License.txt in the project root for license information.
  */
 
-import { type Recognizer, type Token, ANTLRErrorListener } from "antlr4ts";
-import type { ATNSimulator } from "antlr4ts/atn/ATNSimulator";
+import type { ANTLRErrorListener, Token } from "antlr4ts";
 
 import type { IParserErrorInfo } from "../misc/types";
 
-export class SimpleErrorListener implements ANTLRErrorListener<number> {
+export class SimpleErrorListener implements ANTLRErrorListener<Token | number> {
     public constructor(private errors: IParserErrorInfo[]) {
     }
 
-    public syntaxError<S extends number | Token, T extends ATNSimulator>(recognizer: Recognizer<S, T>,
-        offendingSymbol: S | undefined, line: number, column: number, message: string): void {
+    public syntaxError(_recognizer: unknown, offendingSymbol: Token | number | undefined,
+        line: number, column: number, message: string): void {
 
-        // We need to cast offendingSymbol to Token here, as the type for the error listener is wrongly defined.
-        const token = offendingSymbol as Token;
+        const token = typeof offendingSymbol === "number" ? undefined : offendingSymbol;
         this.errors.push({
             message,
             tokenType: token?.type ?? 0,

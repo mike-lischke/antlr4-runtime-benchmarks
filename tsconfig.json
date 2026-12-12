@@ -1,18 +1,20 @@
 {
     "compilerOptions": {
-        "baseUrl": ".",
-        "moduleResolution": "node10",
+        "moduleResolution": "bundler",
         "target": "ES2022",
-        "module": "ES2022",
+        "module": "ESNext",
+        "types": [
+            "node",
+            "emscripten",
+        ],
+        "rootDir": "./src",
         "outDir": "./lib",
         "declaration": false,
         "sourceMap": true,
         "esModuleInterop": true,
         "isolatedModules": true,
-        "noImplicitAny": true,
+        "strict": true,
         "noImplicitOverride": false,
-        "strictNullChecks": true,
-        "strictPropertyInitialization": true,
         "removeComments": false,
     },
     "ts-node": {

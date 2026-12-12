@@ -34,12 +34,18 @@ export class SimpleErrorListener extends antlrErrorListener {
     }
 
     public override reportAmbiguity(_recognizer: Parser, /*dfa: DFA,*/ _startIndex: number, _stopIndex: number,
-        _exact: boolean, _ambigAlts: BitSet, _configs: ATNConfigSet): void { }
+        _exact: boolean, _ambigAlts: BitSet, _configs: ATNConfigSet): void {
+        // Only syntax errors are collected.
+    }
 
     public override reportAttemptingFullContext(_recognizer: Parser, /*dfa: DFA,*/ _startIndex: number,
-        _stopIndex: number, _conflictingAlts: BitSet, _configs: ATNConfigSet): void { }
+        _stopIndex: number, _conflictingAlts: BitSet, _configs: ATNConfigSet): void {
+        // Only syntax errors are collected.
+    }
 
     public override reportContextSensitivity(_recognizer: Parser, /*dfa: DFA,*/ _startIndex: number,
-        _stopIndex: number, _prediction: number, _configs: ATNConfigSet): void { }
+        _stopIndex: number, _prediction: number, _configs: ATNConfigSet): void {
+        // Only syntax errors are collected.
+    }
 
 }

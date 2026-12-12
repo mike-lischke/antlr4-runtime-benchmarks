@@ -21,7 +21,7 @@
  * 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
  */
 
-import { ParseTree, ParserRuleContext, TerminalNode, Token } from "antlr4ng";
+import { ParserRuleContext, TerminalNode, Token } from "antlr4ng";
 
 import { MySQLParser, TextLiteralContext } from "./MySQLParser.js";
 
@@ -61,12 +61,12 @@ export const getText = (context: ParserRuleContext, convertEscapes: boolean): st
         // TODO: take the optional repertoire prefix into account.
         let result = "";
 
-        for (let index = 0; index < (context.children ?? []).length; ++index) {
+        for (let index = 0; index < context.children.length; ++index) {
             const child = context.textStringLiteral(index)!;
-            // eslint-disable-next-line no-underscore-dangle
             const token = child._value!;
             if (token.type === MySQLParser.DOUBLE_QUOTED_TEXT || token.type === MySQLParser.SINGLE_QUOTED_TEXT) {
-                let text = token.text || "''";
+                const tokenText = token.text ?? "";
+                let text = tokenText === "" ? "''" : tokenText;
                 const quoteChar = text[0];
                 const doubledQuoteChar = quoteChar.repeat(2);
                 text = text.substr(1, text.length - 2); // Remove outer quotes.
@@ -120,10 +120,13 @@ export const getText = (context: ParserRuleContext, convertEscapes: boolean): st
                     pendingEscape = true;
                     continue;
                 }
+
                 result += c;
             }
 
-            if (pendingEscape) { result += "\\"; }
+            if (pendingEscape) {
+                result += "\\";
+            }
         }
 
         return result;
@@ -141,24 +144,18 @@ export const getText = (context: ParserRuleContext, convertEscapes: boolean): st
  *
  * @returns The text from the given range.
  */
-export const sourceTextForRange = (start: Token | ParseTree, stop: Token | ParseTree | undefined,
+export const sourceTextForRange = (
+    start: Token | TerminalNode | ParserRuleContext, stop: Token | TerminalNode | ParserRuleContext | undefined,
     keepQuotes: boolean): string => {
 
-    const isToken = (start as Token).type !== undefined;
-
-    let startToken: Token | null = start as Token;
-    if (!isToken) {
-        startToken = (start instanceof TerminalNode) ? start.symbol : (start as ParserRuleContext).start;
-    }
-
-    let stopToken: Token | null = stop as Token;
-    if (!isToken) { // start + stop must either both Token or ParseTree instances.
-        stopToken = (stop instanceof TerminalNode) ? stop.symbol : (stop as ParserRuleContext).start;
-    }
+    const startToken = start instanceof TerminalNode ? start.symbol
+        : start instanceof ParserRuleContext ? start.start : start;
+    const stopToken = stop instanceof TerminalNode ? stop.symbol
+        : stop instanceof ParserRuleContext ? stop.start : stop;
 
     const stream = startToken?.tokenSource?.inputStream;
-    const stopIndex = stop && stopToken ? stopToken.stop : 1e100;
-    let result = stream?.getTextFromRange(startToken!.start, stopIndex) || "";
+    const stopIndex = stopToken?.stop ?? 1e100;
+    let result = stream?.getTextFromRange(startToken!.start, stopIndex) ?? "";
     if (keepQuotes || result.length < 2) {
         return result;
     }

@@ -18,26 +18,31 @@
         "url": "git+https://github.com/mike-lischke/antl4-runtime-benchmarks.git"
     },
     "scripts": {
-        "check": "tsc --noEmit",
+        "tsc:native": "node ./node_modules/typescript-native/bin/tsc",
+        "check": "npm run tsc:native -- --noEmit",
         "lint": "eslint \"src/**/*.ts\" --max-warnings 0",
         "lint:fix": "eslint \"src/**/*.ts\" --fix"
     },
     "devDependencies": {
-        "@tsconfig/node-lts-strictest-esm": "18.12.1",
-        "@types/emscripten": "1.39.10",
-        "@types/node": "20.11.26",
-        "antlr4": "4.13.1-patch-1",
-        "antlr4ng": "3.0.4",
+        "@eslint/js": "10.0.1",
+        "@stylistic/eslint-plugin": "6.1.0",
+        "@types/emscripten": "1.41.6",
+        "@types/node": "26.6.12",
+        "antlr4": "4.13.2",
+        "antlr4ng": "3.0.16",
         "antlr4ng-cli": "2.0.0",
         "antlr4ts": "0.5.0-alpha.4",
         "antlr4ts-cli": "0.5.0-alpha.4",
-        "@typescript-eslint/eslint-plugin": "7.3.1",
-        "@typescript-eslint/parser": "7.3.1",
-        "eslint": "8.57.0",
-        "eslint-plugin-import": "2.29.1",
-        "eslint-plugin-jsdoc": "48.2.1",
+        "@typescript-eslint/parser": "8.75.0",
+        "eslint": "10.17.0",
+        "eslint-import-resolver-typescript": "4.4.6",
+        "eslint-plugin-import-x": "4.20.1",
+        "eslint-plugin-jsdoc": "65.8.0",
         "eslint-plugin-prefer-arrow": "1.2.3",
+        "globals": "17.15.0",
         "ts-node": "10.9.2",
-        "typescript": "5.4.3"
+        "typescript": "6.0.3",
+        "typescript-eslint": "8.75.0",
+        "typescript-native": "npm:typescript@7.0.2"
     }
 }

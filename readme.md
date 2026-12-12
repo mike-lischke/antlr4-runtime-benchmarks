@@ -23,7 +23,8 @@ Most runtimes must be built first, so that the benchmarks can use them. This sec
 
 ### TypeScript
 
-As a scripting language there's nothing you need to prepare. If you have Node.js installed you have everything you need for execution.
+Use Node.js 22.22.2 or later in the 22.x series, or Node.js 24.15.0 or later. Run `npm ci` in the repository root
+before running the TypeScript benchmarks.
 
 ### C++
 
@@ -39,5 +40,7 @@ There is no unit-test suite — the benchmarks themselves are the functional tes
 npm run check   # TypeScript check for all targets
 npm run lint    # ESLint (generated parsers and vendored runtime code are excluded)
 ```
+
+The type check uses the native TypeScript 7 compiler. ESLint and `ts-node` use the TypeScript 6 API.
 
 Agents must read [AGENTS.md](AGENTS.md) before making changes and follow the conventions in [.github/copilot-instructions.md](.github/copilot-instructions.md). Benchmark runs are measurements, not tests: they need an explicit request and must not be mixed across machines, Node.js versions or runtime versions.

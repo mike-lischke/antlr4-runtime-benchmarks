@@ -3,19 +3,18 @@
  * Licensed under the MIT License. See License.txt in the project root for license information.
  */
 
-import { ErrorListener, type Recognizer, type Token } from "antlr4";
-import type { ATNSimulator } from "antlr4/src/antlr4/atn/ATNSimulator";
+import { ErrorListener, type Token } from "antlr4";
 import type { IParserErrorInfo } from "../misc/types";
 
-export class SimpleErrorListener extends ErrorListener<number> {
+export class SimpleErrorListener extends ErrorListener<Token | number> {
     public constructor(private errors: IParserErrorInfo[]) {
         super();
     }
 
-    public override syntaxError<S extends Token | number, T extends ATNSimulator>(recognizer: Recognizer<T>,
-        offendingSymbol: S | null, line: number, column: number, message: string): void {
+    public override syntaxError(_recognizer: unknown, offendingSymbol: Token | number | null,
+        line: number, column: number, message: string): void {
 
-        const token = offendingSymbol as Token;
+        const token = typeof offendingSymbol === "number" ? null : offendingSymbol;
         this.errors.push({
             message,
             tokenType: token?.type ?? 0,

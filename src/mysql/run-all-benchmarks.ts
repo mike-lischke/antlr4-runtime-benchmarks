@@ -5,6 +5,7 @@
 
 import { exec } from "child_process";
 import { readFileSync, writeFileSync } from "fs";
+import nodeProcess from "node:process";
 import util from "util";
 
 import {
@@ -56,6 +57,7 @@ const parseOutput = (output: string): [string, TargetResults] | undefined => {
                 if (!times.has(fileName)) {
                     times.set(fileName, []);
                 }
+
                 times.get(fileName)!.push([parseFloat(timeParts[0]), parseFloat(timeParts[1])]);
             }
         }
@@ -78,7 +80,7 @@ const runTypeScriptBenchmark = async (name: string) => {
             logBuffer += message + "\n";
         };
 
-        process.stdout.write(`\n  Running the ${name} benchmark...`);
+        nodeProcess.stdout.write(`\n  Running the ${name} benchmark...`);
         const spinnerInterval = startSpinner();
         void import(`./targets/${name}/run-benchmark.js`).then(() => {
             stopSpinner(spinnerInterval);
@@ -98,7 +100,7 @@ const runTypeScriptBenchmark = async (name: string) => {
 console.log("\nCrunching performance numbers for various ANTLR4 runtimes\n");
 
 // Start with the C++ target.
-process.stdout.write("  Running the C++ benchmark...");
+nodeProcess.stdout.write("  Running the C++ benchmark...");
 
 const execAsync = util.promisify(exec);
 
@@ -106,7 +108,7 @@ const spinnerInterval = startSpinner();
 const { stdout } = await execAsync("./mysql-benchmark", { cwd: "targets/antlr4-cpp" });
 stopSpinner(spinnerInterval);
 
-const result = stdout.toString().trim();
+const result = stdout.trim();
 const parsed = parseOutput(result);
 if (parsed) {
     targetMap.set(parsed[0], parsed[1]);
@@ -152,7 +154,9 @@ targetMap.forEach((results, target) => {
         totalParserCold += parserCold;
 
         // Sort the remaining list.
-        let warm = fileResult.slice(1).sort((a, b) => { return (b[0] + b[1]) - (a[0] + a[1]); });
+        let warm = fileResult.slice(1).sort((a, b) => {
+            return (b[0] + b[1]) - (a[0] + a[1]);
+        });
 
         // Remove the first two entries if we have more than 4 warmup runs (which are the slowest ones).
         const restStart = warm.length > 4 ? 2 : 0;
