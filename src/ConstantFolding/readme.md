@@ -10,19 +10,21 @@ This table contains the results of a cold run of each runtime. Although all file
 
 |❄️|input|Total|
 |:---:|---:|---:|
-|antlr4-cpp|178⧸44⧸222|178⧸44⧸222|
-|antlr4ts|193⧸58⧸251|193⧸58⧸251|
-|antlr4ng|224⧸55⧸279|224⧸55⧸279|
-|antlr4|0⧸293⧸293|0⧸293⧸293|
+|antlr4-cpp|117⧸24⧸141|117⧸24⧸141|
+|antlr4ts|109⧸44⧸153|109⧸44⧸153|
+|antlr4wasm|118⧸44⧸162|118⧸44⧸162|
+|antlr4|0⧸164⧸164|0⧸164⧸164|
+|antlr4ng|136⧸44⧸180|136⧸44⧸180|
 
 This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times. The two slowest runs are then removed and an average calculated for the rest.
 
 |🔥|input|Total|
 |:---:|---:|---:|
-|antlr4ts|142⧸66⧸208|142⧸66⧸208|
-|antlr4ng|200⧸47⧸247|200⧸47⧸247|
-|antlr4-cpp|186⧸71⧸257|186⧸71⧸257|
-|antlr4|0⧸266⧸266|0⧸266⧸266|
+|antlr4wasm|101⧸28⧸129|101⧸28⧸129|
+|antlr4ts|98⧸43⧸141|98⧸43⧸141|
+|antlr4-cpp|119⧸28⧸146|119⧸28⧸146|
+|antlr4ng|123⧸38⧸161|123⧸38⧸161|
+|antlr4|0⧸166⧸166|0⧸166⧸166|
 
 Both tables are sorted by the total execution time, with the fastest at the top. However, because of the simple grammar used for these benchmarks the results are very close to each other (including C++) so that the order can easily change on the next run of the benchmarks.
 
@@ -32,10 +34,11 @@ The numbers were taken on a Mac Studio M1 Max (32GB RAM, 512GB SSD, Sonoma 14.3)
 
 The runtime versions used for the benchmarks are:
 
-    antlr4-cpp: 4.13.1
-    antlr4: 4.13.1-patch-1
-    antlr4ng: 3.0.4
+    antlr4-cpp: 4.13.2
+    antlr4: 4.13.2
+    antlr4ng: 3.0.16
     antlr4ts: 0.5.0-alpha.4
+    antlr4wasm: 4.13.2 (the C++ parser, compiled to WebAssembly)
 
 ## Running the Benchmarks
 
@@ -43,8 +46,10 @@ The runtime versions used for the benchmarks are:
 
 You first have to install all dependencies needed for building and running the benchmarks.
 
-- C++ Runtime: you need `clang` installed on your box. Use your package manager or similar to install that if necessary.
+- C++ Runtime: you need `clang` and `cmake` installed on your box. The runtime itself is built from source by this
+  repository. Use your package manager or similar to install the toolchain if necessary.
 - JS and TS runtimes: you need `Node.js` installed on your box (download it from https://nodejs.org). Then run `npm i` in the root of the project, which will install the antlr4, antlr4ts and antlr4ng packages.
+- WebAssembly: you need `emscripten` (`em++`) installed on your box, see its [Getting Started](https://emscripten.org/docs/getting_started/downloads.html) page. The target compiles the C++ recognizers of this family into a module, so there is no separate JavaScript package to install.
 
 > Note: it is **not** necessary to install all dependencies, if you are only interested in a particular runtime. Each benchmark comes with an own build script (where necessary) and a run script.
 
@@ -60,13 +65,21 @@ which will run a script that does the actual work.
 
 > Note: there's no Windows batch file yet.
 
-Then build the C++ benchmark app, by executing:
+Then build the C++ runtime and the benchmark app, by executing:
 
 ```bash
 npm run build-cpp
 ```
 
-This app needs the lib of the ANTLR4 runtime for linking. Read the [main readme](../../readme.md) file for more details.
+This builds the runtime into `build/antlr4-cpp-runtime` and the benchmark binary into `benchmarks/ConstantFolding/antlr4-cpp`. Read the [main readme](../../readme.md) file for more details.
+
+The WebAssembly target needs one more step, which compiles this family's C++ recognizers into a module:
+
+```bash
+npm run build-antlr4wasm
+```
+
+See the [main readme](../../readme.md#webassembly) for what that module contains and how it is used.
 
 Once all this has succeeded you are ready to run the benchmarks.
 

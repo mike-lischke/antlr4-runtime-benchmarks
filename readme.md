@@ -11,16 +11,17 @@ All times are milliseconds. The listed values are warm runs (five passes over th
 dropped) and cover lexing plus parsing.
 
 <!-- summary:start -->
-Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `1c240af`, 2026-12-12.
+Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `50ae888`, 2026-12-12.
 
 ### MySQL parser
 
 | Runtime | Version | statements.txt | bitrix_queries_cut.sql | sakila-data.sql | Total |
 |:---|---:|---:|---:|---:|---:|
-| antlr4-cpp | 4.13.2 | 53 | 29 | 2137 | **2219** |
-| antlr4ng | 3.0.16 | 113 | 60 | 4344 | **4517** |
-| antlr4 | 4.13.2 | 150 | 71 | 7156 | **7377** |
-| antlr4ts | 0.5.0-alpha.4 | 167 | 86 | 7070 | **7323** |
+| antlr4-cpp | 4.13.2 | 54 | 30 | 2135 | **2219** |
+| antlr4wasm | 4.13.2 \* | 72 | 37 | 2351 | **2460** |
+| antlr4ng | 3.0.16 | 113 | 60 | 4354 | **4527** |
+| antlr4 | 4.13.2 | 151 | 72 | 7262 | **7485** |
+| antlr4ts | 0.5.0-alpha.4 | 175 | 89 | 7410 | **7674** |
 | antlr-rust | 0.12.0 \* | 81 | 62 | 1831 | **1974** |
 
 ![MySQL parser benchmarks](docs/charts/mysql.svg)
@@ -29,13 +30,16 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 
 | Runtime | Version | input |
 |:---|---:|---:|
-| antlr4-cpp | 4.13.2 | 140 |
-| antlr4ng | 3.0.16 | 149 |
-| antlr4 | 4.13.2 | 171 |
-| antlr4ts | 0.5.0-alpha.4 | 140 |
+| antlr4-cpp | 4.13.2 | 146 |
+| antlr4wasm | 4.13.2 \* | 129 |
+| antlr4ng | 3.0.16 | 161 |
+| antlr4 | 4.13.2 | 166 |
+| antlr4ts | 0.5.0-alpha.4 | 141 |
 | antlr-rust | 0.12.0 \* | 58 |
 
 ![Constant folding benchmarks](docs/charts/constant-folding.svg)
+
+\* antlr4wasm: Not a separate runtime implementation: the C++ target compiled to WebAssembly with emscripten. The grammar, including its semantic predicates and lexer actions, runs inside the module, which is why this is the only target that depends on the toolchain of another runtime.
 
 \* antlr-rust: Not the current release (0.34.0). The runtime moved to a new semantic hook API with a TOML pattern file; this target still uses the 0.12.0 generator and its manifest-based hooks, so the upgrade is still pending.
 <!-- summary:end -->
