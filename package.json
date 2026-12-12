@@ -23,7 +23,9 @@
         "lint": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" --max-warnings 0",
         "lint:fix": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" --fix",
         "build-cpp": "./scripts/build-cpp.sh",
-        "run-cpp": "./scripts/run-cpp.sh"
+        "run-cpp": "./scripts/run-cpp.sh",
+        "build-antlr4ng": "./scripts/build-npm-runtime.sh antlr4ng",
+        "run-antlr4ng": "./scripts/run-npm-runtime.sh antlr4ng"
     },
     "devDependencies": {
         "@eslint/js": "10.0.1",

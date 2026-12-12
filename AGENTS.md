@@ -25,7 +25,7 @@ These rules apply to every AI model or automation working in this repository, in
 ## Generated and vendored code
 
 - Never edit generated recognizers by hand. Patterns: `target-src/**/*Lexer.ts`, `target-src/**/*Parser.ts`, `target-src/**/*ParserListener.ts`, `target-src/**/*ParserVisitor.ts`, `target-src/mysql/antlr-rust/src/generated/**` and `target-src/mysql/antlr4wasm/wasm/antlr4-runtime-wasm.{js,d.ts,wasm}`. Regenerate them instead (`generate.sh`, or the command in the Rust target's readme).
-- There are no vendored runtime copies. Runtimes are downloaded into `build/src/` and built there; treat everything in `build/` as regenerable output.
+- There are no vendored runtime copies. Compiled runtimes (C++, WebAssembly, Rust) are downloaded into `build/` and built there; the JavaScript/TypeScript runtimes are pinned npm packages from the registry. Treat everything in `build/` as regenerable output.
 - `target-src/mysql/antlr4wasm/antlr4-runtime.ts` is a hand-maintained shim over the WebAssembly runtime. Changes there only mean something after a WASM build and a run.
 - The `.g4` files are per-target copies of upstream grammars. Do not change grammar semantics to make a benchmark look better or to avoid target-specific code.
 

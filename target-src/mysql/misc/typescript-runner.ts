@@ -9,12 +9,10 @@
 
 import * as fs from "fs";
 import * as path from "path";
+import nodeProcess from "node:process";
 import { performance } from "perf_hooks";
-import { fileURLToPath } from "url";
 
 import { type IParseService, type IParserErrorInfo } from "./types";
-
-const runnerPath = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Allows to wait for the next Node.js run loop, after all I/O tasks, micro tasks and tick callbacks were processed.
@@ -29,17 +27,17 @@ export const nextRunLoop = async (): Promise<void> => {
     });
 };
 
-/** The list of files with content to parse. */
+/** The list of files with content to parse, relative to the fixture directory of the benchmark family. */
 const testFiles: string[] = [
     // Large set of all possible query types in different combinations and versions.
-    "../../data/statements.txt",
+    "statements.txt",
 
     // The largest of the example files from the grammar repository:
     // (https://github.com/antlr/grammars-v4/tree/master/sql/mysql/Positive-Technologies/examples)
-    "../../data/bitrix_queries_cut.sql",
+    "bitrix_queries_cut.sql",
 
     // Not so many, but some very long insert statements.
-    "../../data/sakila-db/sakila-data.sql",
+    "sakila-db/sakila-data.sql",
 ];
 
 /**
@@ -49,8 +47,11 @@ const testFiles: string[] = [
  * @param clearDFA If true the DFA is cleared before each file is parsed.
  */
 const parseFiles = async (parseService: IParseService, clearDFA: boolean) => {
+    // The family scripts run from the benchmark folder, which holds the fixtures (overridable for custom layouts).
+    const dataDir = nodeProcess.env.MYSQL_BENCH_DATA ?? "data";
+
     for (const fileName of testFiles) {
-        const sql = fs.readFileSync(path.join(runnerPath, fileName), { encoding: "utf-8" });
+        const sql = fs.readFileSync(path.join(dataDir, fileName), { encoding: "utf-8" });
         const statements = sql.split("$$$");
 
         if (clearDFA) {

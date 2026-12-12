@@ -61,14 +61,21 @@ Here's the list of the existing grammar benchmarks:
 
 ## Runtime Prerequisites
 
-Every runtime is built from source by this repository — nothing is vendored or downloaded prebuilt. Each runtime has
-one npm script to build it and one to run its benchmarks. All build output stays inside the repository (`build/`,
-`benchmarks/`, `tmp/`).
+## Runtime Prerequisites
+
+Runtimes that need compiling — C++, WebAssembly and Rust — are built from source inside this repository into `build/`;
+nothing prebuilt is vendored. The JavaScript and TypeScript runtimes are pinned npm packages that come from the registry
+via `package-lock.json`. Each runtime has one npm script to build (or prepare) it and one to run its benchmarks. All
+build output stays inside the repository (`build/`, `benchmarks/`, `tmp/`).
 
 ### TypeScript
 
 Use Node.js 22.22.2 or later in the 22.x series, or Node.js 24.15.0 or later. Run `npm ci` in the repository root
 before running the TypeScript benchmarks.
+
+These runtimes ship as npm packages, so there is nothing to compile: `npm run build-<runtime>` makes the locked
+version available and `npm run run-<runtime>` runs its benchmarks in both families. Recognizers are generated once
+with the tooling in `antlr/` and `node_modules` and are checked in.
 
 ### C++
 

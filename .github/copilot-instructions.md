@@ -174,8 +174,9 @@ end benchmark: <target>
 - Never edit generated recognizers: `target-src/**/*Lexer.ts`, `target-src/**/*Parser.ts`,
   `target-src/**/*ParserListener.ts`, `target-src/**/*ParserVisitor.ts`, `target-src/mysql/antlr-rust/src/generated/**`,
   `target-src/mysql/antlr4wasm/wasm/antlr4-runtime-wasm.{js,d.ts,wasm}`. Regenerate instead.
-- There are no vendored runtime copies. Runtime sources are downloaded into `build/src/` and built there; never
-  hand-edit them, and never commit anything from `build/`.
+- There are no vendored runtime copies. Compiled runtimes (C++, WebAssembly, Rust) are downloaded into `build/` and
+  built there; the JavaScript/TypeScript runtimes are pinned npm packages from the registry. Never hand-edit runtime
+  sources, and never commit anything from `build/`.
 - The `.g4` files are per-target copies of upstream grammars. See `generate.sh` for the target flags and `-package` names.
 
 ---
