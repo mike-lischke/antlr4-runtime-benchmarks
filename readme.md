@@ -11,18 +11,18 @@ All times are milliseconds. The listed values are warm runs (five passes over th
 dropped) and cover lexing plus parsing.
 
 <!-- summary:start -->
-Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `8b083f4`, 2026-12-13.
+Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `68927b7`, 2026-12-13.
 
 ### MySQL parser
 
 | Runtime | Version | statements.txt | bitrix_queries_cut.sql | sakila-data.sql | Total |
 |:---|---:|---:|---:|---:|---:|
-| antlr4-cpp | 4.13.2 | 54 | 30 | 2185 | **2269** |
-| antlr4wasm | 4.13.2 \* | 72 | 37 | 2360 | **2469** |
-| antlr4ng | 3.1.0 | 123 | 64 | 4669 | **4856** |
-| antlr4 | 4.13.2 | 155 | 74 | 7290 | **7519** |
-| antlr4ts | 0.5.0-alpha.4 | 178 | 91 | 7387 | **7656** |
-| antlr-rust | 0.12.0 \* | 81 | 62 | 1831 | **1974** |
+| antlr4-cpp | 4.13.2 | 53 | 29 | 2124 | **2206** |
+| antlr4wasm | 4.13.2 \* | 72 | 36 | 2338 | **2446** |
+| antlr4ng | 3.1.0 | 120 | 63 | 4610 | **4793** |
+| antlr4 | 4.13.2 | 154 | 74 | 7211 | **7439** |
+| antlr4ts | 0.5.0-alpha.4 | 175 | 87 | 7188 | **7450** |
+| antlr-rust | 0.12.0 \* | 82 | 63 | 1848 | **1993** |
 
 ![MySQL parser benchmarks](docs/charts/mysql.svg)
 
@@ -30,12 +30,12 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 
 | Runtime | Version | input |
 |:---|---:|---:|
-| antlr4-cpp | 4.13.2 | 143 |
-| antlr4wasm | 4.13.2 \* | 130 |
+| antlr4-cpp | 4.13.2 | 146 |
+| antlr4wasm | 4.13.2 \* | 131 |
 | antlr4ng | 3.1.0 | 132 |
 | antlr4 | 4.13.2 | 166 |
-| antlr4ts | 0.5.0-alpha.4 | 142 |
-| antlr-rust | 0.12.0 \* | 58 |
+| antlr4ts | 0.5.0-alpha.4 | 144 |
+| antlr-rust | 0.12.0 \* | 49 |
 
 ![Constant folding benchmarks](docs/charts/constant-folding.svg)
 
@@ -44,10 +44,47 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 \* antlr-rust: Not the current release (0.34.0). The runtime moved to a new semantic hook API with a TOML pattern file; this target still uses the 0.12.0 generator and its manifest-based hooks, so the upgrade is still pending.
 <!-- summary:end -->
 
-The tables and charts are generated: measure a runtime with `npm run run-<runtime>` (compiled runtimes: run
-`npm run build-<runtime>` first), add its warm averages and a bar color to `benchmark-results.json`, then run
-`npm run render-summary`. That rewrites everything between the summary markers in this file and the SVG files in
-`docs/charts/`.
+## Running the Benchmarks
+
+Building and measuring are separate steps. A complete measurement is:
+
+```bash
+npm ci             # packages of the JS/TS runtimes and of the scripts
+npm run build-all  # builds every target once
+npm run run-all    # measures every runtime, refreshes results, readmes and charts
+```
+
+`npm run build-all` is only needed after a target or a runtime version changed. It builds all four kinds of target:
+
+- `build-npm-runtimes` transpiles `antlr4ng`, `antlr4` and `antlr4ts` for both families into `lib/` with esbuild (see
+  [TypeScript](#typescript) for why the `tsx` loader must not be used for measurements). It accepts runtime names as
+  arguments to build only those.
+- `build-cpp` builds the C++ runtime from source plus the benchmark binaries of both families.
+- `build-antlr4wasm` compiles the WebAssembly module of both families.
+- `build-rust` builds the Rust benchmark binaries of both families.
+
+Prerequisites for the native targets are `clang++`, `cmake`, `curl`, a JDK, `emscripten` and `cargo`; see
+[Runtime Prerequisites](#runtime-prerequisites).
+
+`npm run run-all` only measures and does not build anything:
+
+1. The family runner `run-all-benchmarks` of each family parses all fixtures with C++, `antlr4ng`, `antlr4`, `antlr4ts`
+   and `antlr4wasm`, and writes the cold and warm tables into the family readme (`src/mysql/readme.md`,
+   `src/ConstantFolding/readme.md`).
+2. The Rust binaries run separately; their output is captured in `build/rust-benchmark.txt`.
+3. `collect-results` copies the warm sums of both families and of the Rust run into `benchmark-results.json`.
+4. `render-summary` rewrites everything between the summary markers in this file and the SVG files in `docs/charts/`.
+
+One block stays manual: the `environment` entry in `benchmark-results.json` (machine, OS, date, commit). It describes
+the measurement, so update it when one of those changed and run `npm run render-summary` again. Never mix numbers from
+different machines, Node.js versions or runtime versions in one run.
+
+A single runtime is measured with `npm run run-<runtime>`, which runs that runtime in both families and writes nothing
+but the console output, so it is only useful for a quick look (and it needs a previous `build-all`, or at least
+`build-<runtime>`). `build-<runtime>` builds one target on its own.
+
+The generated summary, the family readmes and the charts are committed, so a measurement ends with a commit of
+`benchmark-results.json`, the family readmes and the charts.
 
 ## Benchmarks Structure
 
@@ -90,13 +127,13 @@ exact versions and `npm run run-<runtime>` runs the benchmarks of that runtime i
 generated once with the tooling in `antlr/` and `node_modules` and are checked in.
 
 The runners measure transpiled JavaScript, not the TypeScript sources through a loader. `npm run build-npm-runtimes`
-transpiles the targets into `lib/` with esbuild and `run-<runtime>` does it first. The loader cannot be used for
+transpiles the targets into `lib/` with esbuild as part of `build-all`. The loader cannot be used for
 measurements: `tsx` always enables esbuild's `keepNames`, which emits a `static { __name(this, "…") }` block per class.
 That defines the class name with `Object.defineProperty`, which moves the constructor into dictionary mode, so every
 read of a static token constant (`PParser.T0`, …) becomes a hash lookup. The generated recognizers read those constants
 in their innermost loops: with `keepNames` the `antlr4ts` constant-folding parse time grew from 43 ms to 195 ms, and
-`antlr4` became 7–15 % slower. Scripts that are not measured (`render-summary`, the `run-all-benchmarks` entry points)
-still run through `tsx`.
+`antlr4` became 7–15 % slower. Scripts that are not measured (`render-summary`, `collect-results`, the
+`run-all-benchmarks` entry points) still run through `tsx`.
 
 ### C++
 
