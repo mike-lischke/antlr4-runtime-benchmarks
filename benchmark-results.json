@@ -3,7 +3,7 @@
         "machine": "Apple M4 Max, 36 GB RAM",
         "os": "macOS 27.2.1",
         "date": "2026-12-13",
-        "commit": "68927b7"
+        "commit": "2a7d6a0"
     },
     "mysqlFixtures": [
         "statements.txt",
@@ -18,9 +18,9 @@
             "mysql": {
                 "statements.txt": 53,
                 "bitrix_queries_cut.sql": 29,
-                "sakila-data.sql": 2124
+                "sakila-data.sql": 2138
             },
-            "constantFolding": 146
+            "constantFolding": 142
         },
         {
             "name": "antlr4wasm",
@@ -28,31 +28,31 @@
             "color": "#e15759",
             "note": "Not a separate runtime implementation: the C++ target compiled to WebAssembly with emscripten. The grammar, including its semantic predicates and lexer actions, runs inside the module, which is why this is the only target that depends on the toolchain of another runtime.",
             "mysql": {
-                "statements.txt": 72,
-                "bitrix_queries_cut.sql": 36,
-                "sakila-data.sql": 2338
+                "statements.txt": 71,
+                "bitrix_queries_cut.sql": 37,
+                "sakila-data.sql": 2421
             },
-            "constantFolding": 131
+            "constantFolding": 126
         },
         {
             "name": "antlr4ng",
             "version": "3.1.0",
             "color": "#f28e2b",
             "mysql": {
-                "statements.txt": 120,
-                "bitrix_queries_cut.sql": 63,
-                "sakila-data.sql": 4610
+                "statements.txt": 119,
+                "bitrix_queries_cut.sql": 62,
+                "sakila-data.sql": 4659
             },
-            "constantFolding": 132
+            "constantFolding": 133
         },
         {
             "name": "antlr4",
             "version": "4.13.2",
             "color": "#59a14f",
             "mysql": {
-                "statements.txt": 154,
-                "bitrix_queries_cut.sql": 74,
-                "sakila-data.sql": 7211
+                "statements.txt": 152,
+                "bitrix_queries_cut.sql": 72,
+                "sakila-data.sql": 7210
             },
             "constantFolding": 166
         },
@@ -61,11 +61,11 @@
             "version": "0.5.0-alpha.4",
             "color": "#b07aa1",
             "mysql": {
-                "statements.txt": 175,
-                "bitrix_queries_cut.sql": 87,
-                "sakila-data.sql": 7188
+                "statements.txt": 166,
+                "bitrix_queries_cut.sql": 84,
+                "sakila-data.sql": 6949
             },
-            "constantFolding": 144
+            "constantFolding": 147
         },
         {
             "name": "antlr-rust",
@@ -73,11 +73,11 @@
             "color": "#76b7b2",
             "note": "Not the current release (0.34.0). The runtime moved to a new semantic hook API with a TOML pattern file; this target still uses the 0.12.0 generator and its manifest-based hooks, so the upgrade is still pending.",
             "mysql": {
-                "statements.txt": 82,
-                "bitrix_queries_cut.sql": 63,
+                "statements.txt": 80,
+                "bitrix_queries_cut.sql": 61,
                 "sakila-data.sql": 1848
             },
-            "constantFolding": 49
+            "constantFolding": 50
         }
     ]
 }
