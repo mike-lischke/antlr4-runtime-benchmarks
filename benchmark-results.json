@@ -2,8 +2,8 @@
     "environment": {
         "machine": "Apple M4 Max, 36 GB RAM",
         "os": "macOS 27.2.1",
-        "date": "2026-12-12",
-        "commit": "16e23e5"
+        "date": "2026-12-13",
+        "commit": "8b083f4"
     },
     "mysqlFixtures": [
         "statements.txt",
@@ -16,9 +16,9 @@
             "version": "4.13.2",
             "color": "#4e79a7",
             "mysql": {
-                "statements.txt": 53,
+                "statements.txt": 52,
                 "bitrix_queries_cut.sql": 29,
-                "sakila-data.sql": 2120
+                "sakila-data.sql": 2094
             },
             "constantFolding": 141
         },
@@ -28,44 +28,44 @@
             "color": "#e15759",
             "note": "Not a separate runtime implementation: the C++ target compiled to WebAssembly with emscripten. The grammar, including its semantic predicates and lexer actions, runs inside the module, which is why this is the only target that depends on the toolchain of another runtime.",
             "mysql": {
-                "statements.txt": 72,
+                "statements.txt": 73,
                 "bitrix_queries_cut.sql": 37,
-                "sakila-data.sql": 2329
+                "sakila-data.sql": 2306
             },
-            "constantFolding": 129
+            "constantFolding": 128
         },
         {
             "name": "antlr4ng",
-            "version": "3.0.16",
+            "version": "3.1.0",
             "color": "#f28e2b",
             "mysql": {
-                "statements.txt": 113,
-                "bitrix_queries_cut.sql": 60,
-                "sakila-data.sql": 4304
+                "statements.txt": 121,
+                "bitrix_queries_cut.sql": 65,
+                "sakila-data.sql": 4597
             },
-            "constantFolding": 154
+            "constantFolding": 133
         },
         {
             "name": "antlr4",
             "version": "4.13.2",
             "color": "#59a14f",
             "mysql": {
-                "statements.txt": 145,
-                "bitrix_queries_cut.sql": 70,
-                "sakila-data.sql": 6701
+                "statements.txt": 168,
+                "bitrix_queries_cut.sql": 84,
+                "sakila-data.sql": 7640
             },
-            "constantFolding": 162
+            "constantFolding": 171
         },
         {
             "name": "antlr4ts",
             "version": "0.5.0-alpha.4",
             "color": "#b07aa1",
             "mysql": {
-                "statements.txt": 166,
-                "bitrix_queries_cut.sql": 85,
-                "sakila-data.sql": 6917
+                "statements.txt": 183,
+                "bitrix_queries_cut.sql": 100,
+                "sakila-data.sql": 7343
             },
-            "constantFolding": 137
+            "constantFolding": 297
         },
         {
             "name": "antlr-rust",

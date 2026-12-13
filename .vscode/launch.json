@@ -12,9 +12,8 @@
                 "<node_internals>/**"
             ],
             "runtimeArgs": [
-                "--no-warnings=ExperimentalWarning",
-                "--loader",
-                "ts-node/esm",
+                "--import",
+                "tsx",
                 "./run-all-benchmarks.ts",
             ],
             "console": "integratedTerminal",
@@ -28,9 +27,8 @@
                 "<node_internals>/**"
             ],
             "runtimeArgs": [
-                "--no-warnings=ExperimentalWarning",
-                "--loader",
-                "ts-node/esm",
+                "--import",
+                "tsx",
                 "target-src/mysql/antlr4ng/run-benchmark.ts",
             ],
             "console": "integratedTerminal"

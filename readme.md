@@ -11,17 +11,17 @@ All times are milliseconds. The listed values are warm runs (five passes over th
 dropped) and cover lexing plus parsing.
 
 <!-- summary:start -->
-Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `16e23e5`, 2026-12-12.
+Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `8b083f4`, 2026-12-13.
 
 ### MySQL parser
 
 | Runtime | Version | statements.txt | bitrix_queries_cut.sql | sakila-data.sql | Total |
 |:---|---:|---:|---:|---:|---:|
-| antlr4-cpp | 4.13.2 | 53 | 29 | 2120 | **2202** |
-| antlr4wasm | 4.13.2 \* | 72 | 37 | 2329 | **2438** |
-| antlr4ng | 3.0.16 | 113 | 60 | 4304 | **4477** |
-| antlr4 | 4.13.2 | 145 | 70 | 6701 | **6916** |
-| antlr4ts | 0.5.0-alpha.4 | 166 | 85 | 6917 | **7168** |
+| antlr4-cpp | 4.13.2 | 52 | 29 | 2094 | **2175** |
+| antlr4wasm | 4.13.2 \* | 73 | 37 | 2306 | **2416** |
+| antlr4ng | 3.1.0 | 121 | 65 | 4597 | **4783** |
+| antlr4 | 4.13.2 | 168 | 84 | 7640 | **7892** |
+| antlr4ts | 0.5.0-alpha.4 | 183 | 100 | 7343 | **7626** |
 | antlr-rust | 0.12.0 \* | 81 | 62 | 1831 | **1974** |
 
 ![MySQL parser benchmarks](docs/charts/mysql.svg)
@@ -31,10 +31,10 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 | Runtime | Version | input |
 |:---|---:|---:|
 | antlr4-cpp | 4.13.2 | 141 |
-| antlr4wasm | 4.13.2 \* | 129 |
-| antlr4ng | 3.0.16 | 154 |
-| antlr4 | 4.13.2 | 162 |
-| antlr4ts | 0.5.0-alpha.4 | 137 |
+| antlr4wasm | 4.13.2 \* | 128 |
+| antlr4ng | 3.1.0 | 133 |
+| antlr4 | 4.13.2 | 171 |
+| antlr4ts | 0.5.0-alpha.4 | 297 |
 | antlr-rust | 0.12.0 \* | 58 |
 
 ![Constant folding benchmarks](docs/charts/constant-folding.svg)
@@ -169,6 +169,7 @@ npm run check   # TypeScript check for all targets
 npm run lint    # ESLint (generated parsers and vendored runtime code are excluded)
 ```
 
-The type check uses the native TypeScript 7 compiler. ESLint and `ts-node` use the TypeScript 6 API.
+The type check uses the native TypeScript 7 compiler. ESLint uses the TypeScript 6 API, and the TypeScript entry points
+are executed with `tsx`, which strips the types with esbuild and does not type-check.
 
 Agents must read [AGENTS.md](AGENTS.md) before making changes and follow the conventions in [.github/copilot-instructions.md](.github/copilot-instructions.md). Benchmark runs are measurements, not tests: they need an explicit request and must not be mixed across machines, Node.js versions or runtime versions.

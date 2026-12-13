@@ -28,7 +28,7 @@ The runtime versions used for the benchmarks are:
 
     antlr4-cpp: 4.13.2
     antlr4: 4.13.2
-    antlr4ng: 3.0.16
+    antlr4ng: 3.1.0
     antlr4ts: 0.5.0-alpha.4
     antlr4wasm: 4.13.2 (the C++ parser, compiled to WebAssembly)
 

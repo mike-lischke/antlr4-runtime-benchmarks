@@ -17,10 +17,6 @@
         "noImplicitOverride": false,
         "removeComments": false,
     },
-    "ts-node": {
-        "esm": true,
-        "experimentalSpecifierResolution": "node"
-    },
     "include": [
         "src/**/*.ts",
         "target-src/**/*.ts",

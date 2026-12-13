@@ -9,21 +9,21 @@ This table contains the results of a cold run of each runtime. Although all file
 
 |❄️|statements.txt|bitrix\_queries\_cut.sql|sakila-data.sql|Total|
 |:---:|---:|---:|---:|---:|
-|antlr4-cpp|52⧸587⧸639|23⧸120⧸143|1846⧸291⧸2137|1921⧸998⧸2919|
-|antlr4wasm|72⧸677⧸749|30⧸137⧸167|2209⧸320⧸2529|2311⧸1134⧸3445|
-|antlr4ng|120⧸1346⧸1466|47⧸259⧸306|3813⧸474⧸4287|3980⧸2079⧸6059|
-|antlr4ts|206⧸1978⧸2184|83⧸374⧸457|6652⧸288⧸6940|6941⧸2640⧸9581|
-|antlr4|0⧸4312⧸4312|0⧸485⧸485|0⧸6690⧸6690|0⧸11487⧸11487|
+|antlr4-cpp|50⧸582⧸632|22⧸120⧸142|1866⧸282⧸2148|1938⧸984⧸2922|
+|antlr4wasm|71⧸668⧸739|31⧸143⧸174|2188⧸329⧸2517|2290⧸1140⧸3430|
+|antlr4ng|118⧸1321⧸1439|52⧸271⧸323|4069⧸530⧸4599|4239⧸2122⧸6361|
+|antlr4ts|203⧸1961⧸2164|83⧸370⧸453|6760⧸543⧸7303|7046⧸2874⧸9920|
+|antlr4|0⧸4413⧸4413|0⧸512⧸512|0⧸7888⧸7888|0⧸12813⧸12813|
 
 This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times. The two slowest runs are then removed and an average calculated for the rest.
 
 |🔥|statements.txt|bitrix\_queries\_cut.sql|sakila-data.sql|Total|
 |:---:|---:|---:|---:|---:|
-|antlr4-cpp|40⧸13⧸53|20⧸9⧸29|1860⧸259⧸2120|1921⧸281⧸2202|
-|antlr4wasm|52⧸21⧸72|25⧸12⧸37|2096⧸233⧸2329|2172⧸266⧸2438|
-|antlr4ng|82⧸31⧸113|39⧸21⧸60|3863⧸442⧸4304|3983⧸494⧸4477|
-|antlr4|0⧸145⧸145|0⧸70⧸70|0⧸6701⧸6701|0⧸6916⧸6916|
-|antlr4ts|140⧸26⧸166|69⧸16⧸85|6665⧸251⧸6917|6874⧸293⧸7167|
+|antlr4-cpp|40⧸12⧸52|20⧸9⧸29|1839⧸255⧸2094|1899⧸276⧸2175|
+|antlr4wasm|52⧸21⧸73|25⧸12⧸37|2067⧸239⧸2306|2144⧸273⧸2417|
+|antlr4ng|86⧸35⧸121|42⧸22⧸65|4093⧸503⧸4597|4221⧸561⧸4782|
+|antlr4ts|144⧸39⧸183|72⧸28⧸100|6818⧸525⧸7343|7034⧸592⧸7626|
+|antlr4|0⧸168⧸168|0⧸84⧸84|0⧸7640⧸7640|0⧸7893⧸7893|
 
 Both tables are sorted by the total execution time, with the fastest at the top.
 
@@ -35,7 +35,7 @@ The runtime versions used for the benchmarks are:
 
     antlr4-cpp: 4.13.2
     antlr4: 4.13.2
-    antlr4ng: 3.0.16
+    antlr4ng: 3.1.0
     antlr4ts: 0.5.0-alpha.4
     antlr4wasm: 4.13.2 (the C++ parser, compiled to WebAssembly)
 
