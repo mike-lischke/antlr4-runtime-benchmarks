@@ -17,11 +17,11 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 
 | Runtime | Version | statements.txt | bitrix_queries_cut.sql | sakila-data.sql | Total |
 |:---|---:|---:|---:|---:|---:|
-| antlr4-cpp | 4.13.2 | 52 | 29 | 2094 | **2175** |
-| antlr4wasm | 4.13.2 \* | 73 | 37 | 2306 | **2416** |
-| antlr4ng | 3.1.0 | 121 | 65 | 4597 | **4783** |
-| antlr4 | 4.13.2 | 168 | 84 | 7640 | **7892** |
-| antlr4ts | 0.5.0-alpha.4 | 183 | 100 | 7343 | **7626** |
+| antlr4-cpp | 4.13.2 | 54 | 30 | 2185 | **2269** |
+| antlr4wasm | 4.13.2 \* | 72 | 37 | 2360 | **2469** |
+| antlr4ng | 3.1.0 | 123 | 64 | 4669 | **4856** |
+| antlr4 | 4.13.2 | 155 | 74 | 7290 | **7519** |
+| antlr4ts | 0.5.0-alpha.4 | 178 | 91 | 7387 | **7656** |
 | antlr-rust | 0.12.0 \* | 81 | 62 | 1831 | **1974** |
 
 ![MySQL parser benchmarks](docs/charts/mysql.svg)
@@ -30,11 +30,11 @@ Environment of this measurement: Apple M4 Max, 36 GB RAM, macOS 27.2.1, commit `
 
 | Runtime | Version | input |
 |:---|---:|---:|
-| antlr4-cpp | 4.13.2 | 141 |
-| antlr4wasm | 4.13.2 \* | 128 |
-| antlr4ng | 3.1.0 | 133 |
-| antlr4 | 4.13.2 | 171 |
-| antlr4ts | 0.5.0-alpha.4 | 297 |
+| antlr4-cpp | 4.13.2 | 143 |
+| antlr4wasm | 4.13.2 \* | 130 |
+| antlr4ng | 3.1.0 | 132 |
+| antlr4 | 4.13.2 | 166 |
+| antlr4ts | 0.5.0-alpha.4 | 142 |
 | antlr-rust | 0.12.0 \* | 58 |
 
 ![Constant folding benchmarks](docs/charts/constant-folding.svg)
@@ -88,6 +88,15 @@ before running the TypeScript benchmarks.
 These runtimes ship as npm packages pinned by `package-lock.json`, so there is nothing to build: `npm ci` installs the
 exact versions and `npm run run-<runtime>` runs the benchmarks of that runtime in both families. Recognizers are
 generated once with the tooling in `antlr/` and `node_modules` and are checked in.
+
+The runners measure transpiled JavaScript, not the TypeScript sources through a loader. `npm run build-npm-runtimes`
+transpiles the targets into `lib/` with esbuild and `run-<runtime>` does it first. The loader cannot be used for
+measurements: `tsx` always enables esbuild's `keepNames`, which emits a `static { __name(this, "…") }` block per class.
+That defines the class name with `Object.defineProperty`, which moves the constructor into dictionary mode, so every
+read of a static token constant (`PParser.T0`, …) becomes a hash lookup. The generated recognizers read those constants
+in their innermost loops: with `keepNames` the `antlr4ts` constant-folding parse time grew from 43 ms to 195 ms, and
+`antlr4` became 7–15 % slower. Scripts that are not measured (`render-summary`, the `run-all-benchmarks` entry points)
+still run through `tsx`.
 
 ### C++
 

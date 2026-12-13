@@ -5,9 +5,9 @@
         "build-cpp": "cd ../../target-src/mysql/antlr4-cpp/ && ./build.sh",
         "build-antlr4wasm": "cd ../../target-src/mysql/antlr4wasm/ && ./build.sh",
         "run-cpp-benchmark": "../../benchmarks/mysql/antlr4-cpp/mysql-benchmark data",
-        "run-antlr4ng-benchmark": "tsx ../../target-src/mysql/antlr4ng/run-benchmark.ts",
-        "run-antlr4-benchmark": "tsx ../../target-src/mysql/antlr4/run-benchmark.ts",
-        "run-antlr4ts-benchmark": "tsx ../../target-src/mysql/antlr4ts/run-benchmark.ts",
+        "run-antlr4ng-benchmark": "node ../../lib/mysql/antlr4ng/run-benchmark.js",
+        "run-antlr4-benchmark": "node ../../lib/mysql/antlr4/run-benchmark.js",
+        "run-antlr4ts-benchmark": "node ../../lib/mysql/antlr4ts/run-benchmark.js",
         "run-antlr4wasm-benchmark": "node --max-old-space-size=8192 --import tsx ../../target-src/mysql/antlr4wasm/run-benchmark.ts",
         "run-all-benchmarks": "node --max-old-space-size=8192 --import tsx run-all-benchmarks.ts"
     }

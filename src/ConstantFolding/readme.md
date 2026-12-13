@@ -10,21 +10,21 @@ This table contains the results of a cold run of each runtime. Although all file
 
 |❄️|input|Total|
 |:---:|---:|---:|
-|antlr4-cpp|113⧸23⧸136|113⧸23⧸136|
-|antlr4ng|111⧸39⧸150|111⧸39⧸150|
-|antlr4|0⧸164⧸164|0⧸164⧸164|
-|antlr4wasm|118⧸46⧸164|118⧸46⧸164|
-|antlr4ts|111⧸197⧸308|111⧸197⧸308|
+|antlr4-cpp|116⧸24⧸140|116⧸24⧸140|
+|antlr4ng|108⧸42⧸150|108⧸42⧸150|
+|antlr4ts|113⧸44⧸157|113⧸44⧸157|
+|antlr4wasm|115⧸45⧸160|115⧸45⧸160|
+|antlr4|0⧸168⧸168|0⧸168⧸168|
 
 This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times. The two slowest runs are then removed and an average calculated for the rest.
 
 |🔥|input|Total|
 |:---:|---:|---:|
-|antlr4wasm|100⧸28⧸128|100⧸28⧸128|
-|antlr4ng|99⧸34⧸133|99⧸34⧸133|
-|antlr4-cpp|115⧸26⧸141|115⧸26⧸141|
-|antlr4|0⧸171⧸171|0⧸171⧸171|
-|antlr4ts|100⧸197⧸297|100⧸197⧸297|
+|antlr4wasm|101⧸28⧸130|101⧸28⧸130|
+|antlr4ng|95⧸37⧸132|95⧸37⧸132|
+|antlr4ts|101⧸41⧸142|101⧸41⧸142|
+|antlr4-cpp|117⧸26⧸143|117⧸26⧸143|
+|antlr4|0⧸166⧸166|0⧸166⧸166|
 
 Both tables are sorted by the total execution time, with the fastest at the top. However, because of the simple grammar used for these benchmarks the results are very close to each other (including C++) so that the order can easily change on the next run of the benchmarks.
 

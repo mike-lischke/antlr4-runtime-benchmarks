@@ -23,6 +23,7 @@
         "lint": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" \"scripts/**/*.ts\" --max-warnings 0",
         "lint:fix": "eslint \"src/**/*.ts\" \"target-src/**/*.ts\" \"scripts/**/*.ts\" --fix",
         "render-summary": "tsx scripts/render-summary.ts",
+    "build-npm-runtimes": "./scripts/build-npm-runtimes.sh",
         "build-cpp": "./scripts/build-cpp.sh",
         "run-cpp": "./scripts/run-cpp.sh",
         "run-antlr4ng": "./scripts/run-npm-runtime.sh antlr4ng",

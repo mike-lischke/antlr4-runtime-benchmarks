@@ -9,21 +9,21 @@ This table contains the results of a cold run of each runtime. Although all file
 
 |❄️|statements.txt|bitrix\_queries\_cut.sql|sakila-data.sql|Total|
 |:---:|---:|---:|---:|---:|
-|antlr4-cpp|50⧸582⧸632|22⧸120⧸142|1866⧸282⧸2148|1938⧸984⧸2922|
-|antlr4wasm|71⧸668⧸739|31⧸143⧸174|2188⧸329⧸2517|2290⧸1140⧸3430|
-|antlr4ng|118⧸1321⧸1439|52⧸271⧸323|4069⧸530⧸4599|4239⧸2122⧸6361|
-|antlr4ts|203⧸1961⧸2164|83⧸370⧸453|6760⧸543⧸7303|7046⧸2874⧸9920|
-|antlr4|0⧸4413⧸4413|0⧸512⧸512|0⧸7888⧸7888|0⧸12813⧸12813|
+|antlr4-cpp|53⧸594⧸647|23⧸122⧸145|1923⧸291⧸2214|1999⧸1007⧸3006|
+|antlr4wasm|71⧸664⧸735|31⧸140⧸171|2227⧸333⧸2560|2329⧸1137⧸3466|
+|antlr4ng|121⧸1401⧸1522|52⧸270⧸322|4272⧸484⧸4756|4445⧸2155⧸6600|
+|antlr4ts|239⧸2191⧸2430|102⧸422⧸524|7530⧸302⧸7832|7871⧸2915⧸10786|
+|antlr4|0⧸4493⧸4493|0⧸508⧸508|0⧸7209⧸7209|0⧸12210⧸12210|
 
 This table contains the results of a warm run of each runtime. For this each parse run is executed 5 times. The two slowest runs are then removed and an average calculated for the rest.
 
 |🔥|statements.txt|bitrix\_queries\_cut.sql|sakila-data.sql|Total|
 |:---:|---:|---:|---:|---:|
-|antlr4-cpp|40⧸12⧸52|20⧸9⧸29|1839⧸255⧸2094|1899⧸276⧸2175|
-|antlr4wasm|52⧸21⧸73|25⧸12⧸37|2067⧸239⧸2306|2144⧸273⧸2417|
-|antlr4ng|86⧸35⧸121|42⧸22⧸65|4093⧸503⧸4597|4221⧸561⧸4782|
-|antlr4ts|144⧸39⧸183|72⧸28⧸100|6818⧸525⧸7343|7034⧸592⧸7626|
-|antlr4|0⧸168⧸168|0⧸84⧸84|0⧸7640⧸7640|0⧸7893⧸7893|
+|antlr4-cpp|41⧸13⧸54|20⧸10⧸30|1919⧸266⧸2185|1980⧸289⧸2269|
+|antlr4wasm|52⧸20⧸72|25⧸12⧸37|2118⧸242⧸2360|2195⧸275⧸2470|
+|antlr4ng|88⧸35⧸123|43⧸21⧸64|4223⧸445⧸4669|4354⧸502⧸4856|
+|antlr4|0⧸155⧸155|0⧸74⧸74|0⧸7290⧸7290|0⧸7519⧸7519|
+|antlr4ts|151⧸27⧸178|74⧸17⧸91|7121⧸266⧸7387|7346⧸310⧸7656|
 
 Both tables are sorted by the total execution time, with the fastest at the top.
 

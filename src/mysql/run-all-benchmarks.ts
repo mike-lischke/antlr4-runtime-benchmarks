@@ -87,7 +87,11 @@ const runTypeScriptBenchmark = async (name: string) => {
 
         nodeProcess.stdout.write(`\n  Running the ${name} benchmark...`);
         const spinnerInterval = startSpinner();
-        void import(`../../target-src/mysql/${name}/run-benchmark.js`).then(() => {
+
+        // The npm runtimes are measured as transpiled JavaScript (see scripts/build-npm-runtimes.sh);
+        // the WebAssembly target has its own module and stays on the TypeScript sources.
+        const base = name === "antlr4wasm" ? "../../target-src/mysql" : "../../lib/mysql";
+        void import(`${base}/${name}/run-benchmark.js`).then(() => {
             stopSpinner(spinnerInterval);
 
             const result = logBuffer.trim();
